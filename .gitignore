@@ -7,6 +7,16 @@ __pycache__/
 output/
 archive/
 
+# 메일/PDF 원본과 분석 산출물은 로컬에서 생성한다.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/sample_pdfs/*
+!data/sample_pdfs/.gitkeep
+data/mail_attachments/*
+!data/mail_attachments/.gitkeep
+
 # 개인 작업 초안이나 외부 디자인 산출물이 생길 경우 제외
 docs
 

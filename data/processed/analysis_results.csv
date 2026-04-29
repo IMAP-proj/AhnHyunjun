@@ -1,5 +1,0 @@
-mail_id,risk_level,priority_score,business_category,document_type,deadline,detection_source,subject,sender,recommended_action,insight_summary
-"mail-001","HIGH","99","보안리스크","보안점검리포트","2026-04-10","메일+PDF","회의 자료 사전 공유 및 검토 요청","security.team@nextsolution.co.kr","보안 담당 검토 권장","보안리스크 후보입니다. 주요 근거는 회의, 회신, 금일이며, 마감은 D+18입니다. 추천 액션은 보안 담당 검토 권장입니다."
-"mail-002","HIGH","93","재무리스크","세금계산서","2026-04-10","메일+PDF","[긴급] 세금계산서 발행 및 정산 요청","accounting@nextsolution.co.kr","재무/정산 확인 필요","재무리스크 후보입니다. 주요 근거는 긴급, 세금계산서, 정산이며, 마감은 D+18입니다. 추천 액션은 재무/정산 확인 필요입니다."
-"mail-004","MEDIUM","72","계약리스크","계약서","2027-03-31","메일+PDF","[계약검토] 서비스 공급 계약서 초안 검토 요청","legal@partner.com","법무 검토 권장","계약리스크 후보입니다. 주요 근거는 보안점검, SLA, 회신이며, 마감은 D-337입니다. 추천 액션은 법무 검토 권장입니다."
-"mail-003","MEDIUM","70","계약리스크","제안서","","메일+PDF","제안서 수정본 공유 및 추가 요청사항 전달","proposal@nextsolution.co.kr","법무 검토 권장","계약리스크 후보입니다. 주요 근거는 수정본, 회신, 빠른이며, 마감 정보는 없습니다. 추천 액션은 법무 검토 권장입니다."
