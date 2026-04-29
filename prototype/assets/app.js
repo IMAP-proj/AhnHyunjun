@@ -62,7 +62,8 @@ function showDataError(error) {
     <div class="empty-state">
       <strong>분석 결과 데이터를 불러오지 못했습니다.</strong>
       <span>${escapeHtml(error.message)}</span>
-      <span>로컬에서 확인할 때는 <code>python3 -m http.server 8000</code> 실행 후 브라우저에서 접속하세요.</span>
+      <span>먼저 <code>.venv/bin/python scripts/collect_gmail_mails.py --analyze</code> 또는 <code>.venv/bin/python scripts/analyze_mail_documents.py</code>를 실행해 결과 JSON을 생성하세요.</span>
+      <span>그 다음 <code>python3 -m http.server 8000</code> 실행 후 브라우저에서 접속하세요.</span>
     </div>
   `;
 }
@@ -140,7 +141,7 @@ function renderInbox(payload) {
     runButton.addEventListener("click", () => {
       const status = qs("#runStatus");
       if (status) {
-        status.textContent = "현재 화면은 더미 데이터 처리 결과입니다. 실제 구현에서는 IMAP 수집 후 같은 JSON 구조로 갱신합니다.";
+        status.textContent = "정적 프로토타입입니다. 실제 수집은 터미널에서 scripts/collect_gmail_mails.py --analyze 실행 후 새로고침하세요.";
       }
     });
   }
@@ -165,22 +166,55 @@ function infoRows(rows) {
 
 function evidenceRows(rows) {
   if (!rows || rows.length === 0) {
-    return `<tr><td colspan="6">탐지된 키워드 근거가 없습니다.</td></tr>`;
+    return `<tr><td colspan="7">탐지된 키워드 근거가 없습니다.</td></tr>`;
   }
   return rows
     .map((row) => {
       const levelClass = riskClass[row.severity] || "low";
+      const scoringText = row.capped ? "상한 제외" : "점수 반영";
+      const scoringClass = row.capped ? "general" : "opp";
       return `
         <tr>
           <td>${escapeHtml(row.keyword)}</td>
           <td>${badge(row.severity, levelClass)}</td>
           <td>+${escapeHtml(row.weight)}</td>
+          <td>${badge(scoringText, scoringClass)}</td>
           <td>${escapeHtml(sourceLabel(row.source_type))}</td>
           <td>${escapeHtml(row.location)}</td>
           <td>${highlightKeywords(row.context, [row.keyword])}</td>
         </tr>
       `;
     })
+    .join("");
+}
+
+function scoreBreakdownRows(breakdown) {
+  if (!breakdown) {
+    return `<tr><td colspan="2">점수 산식 정보가 없습니다.</td></tr>`;
+  }
+  const rows = [
+    ["문서 유형 보너스", breakdown.document_type_bonus],
+    ["마감 점수", breakdown.deadline_score],
+    ["키워드 원점수", breakdown.keyword_raw_score],
+    ["키워드 반영 점수", breakdown.keyword_score],
+    ["키워드 상한 조정", breakdown.keyword_cap_adjustment],
+    ["업무분류 보너스", breakdown.business_category_bonus],
+    ["탐지 출처 보너스", breakdown.source_bonus],
+    ["PDF 첨부 보너스", breakdown.attachment_bonus],
+    ["PDF 내부 리스크 보너스", breakdown.pdf_internal_risk_bonus],
+    ["최종 상한 조정", breakdown.final_cap_adjustment],
+  ];
+
+  return rows
+    .filter(([, value]) => value !== undefined && value !== null && value !== 0)
+    .map(
+      ([label, value]) => `
+        <tr>
+          <th>${escapeHtml(label)}</th>
+          <td>${Number(value) > 0 ? "+" : ""}${escapeHtml(value)}</td>
+        </tr>
+      `,
+    )
     .join("");
 }
 
@@ -252,6 +286,7 @@ function renderDetail(payload) {
   setText("#detailAttachment", item.attachment_name);
   setText("#detailRisk", item.risk_level);
   setText("#detailScore", `${item.priority_score} / 100`);
+  setText("#detailRawScore", item.raw_score ? `${item.raw_score}점` : "-");
   setText("#detailDocType", item.document_type);
   setText("#detailDeadline", item.deadline_label);
   setText("#detailSource", item.detection_source);
@@ -279,6 +314,7 @@ function renderDetail(payload) {
 
   qs("#businessRows").innerHTML = infoRows(item.business_info);
   qs("#evidenceRows").innerHTML = evidenceRows(item.evidence);
+  qs("#scoreBreakdownRows").innerHTML = scoreBreakdownRows(item.score_breakdown);
   qs("#chunkList").innerHTML = chunkCards(item.chunks);
   qs("#keywordBars").innerHTML = keywordBars(item.top_keywords);
   qs("#originalPreview").innerHTML = highlightKeywords(item.original_preview, keywords);

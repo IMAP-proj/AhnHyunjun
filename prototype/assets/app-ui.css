@@ -459,6 +459,13 @@ select {
   color: var(--low-text);
 }
 
+.score-sub {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .mini-kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1010,6 +1017,23 @@ tr:last-child td {
   color: var(--text-secondary);
   font-size: 13px;
   background: #f4f6fb;
+}
+
+.score-table th,
+.score-table td {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.score-table th {
+  width: 190px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  background: #f4f6fb;
+}
+
+.score-table td {
+  font-weight: 800;
 }
 
 .confidence {

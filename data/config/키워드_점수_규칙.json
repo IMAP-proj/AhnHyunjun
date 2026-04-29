@@ -46,7 +46,7 @@
       "name": "계약서",
       "priority": 1,
       "score_bonus": 10,
-      "keywords": ["계약서", "계약", "계약기간", "위약금", "손해배상", "자동연장", "해지"]
+      "keywords": ["계약서", "서비스 공급 계약서", "공급 계약서", "계약", "계약기간", "계약 기간", "계약금액", "계약 금액", "계약 갱신", "위약금", "손해배상", "자동연장", "해지"]
     },
     {
       "name": "RFP",
@@ -55,26 +55,44 @@
       "keywords": ["RFP", "제안요청서", "제안요청", "제안서", "입찰", "평가기준"]
     },
     {
-      "name": "견적서",
+      "name": "보안점검리포트",
       "priority": 3,
+      "score_bonus": 10,
+      "keywords": ["보안점검", "보안 점검", "보안 취약점", "취약점", "CVE", "패치", "정보보호", "점검 보고서"]
+    },
+    {
+      "name": "세금계산서",
+      "priority": 4,
+      "score_bonus": 8,
+      "keywords": ["세금계산서", "정산", "공급가액", "세액", "청구", "청구 총액", "입금 계좌", "사업자번호"]
+    },
+    {
+      "name": "제안서",
+      "priority": 5,
+      "score_bonus": 8,
+      "keywords": ["제안서", "제안", "수정본", "고객 요청사항", "추가 요청사항", "피드백"]
+    },
+    {
+      "name": "견적서",
+      "priority": 6,
       "score_bonus": 8,
       "keywords": ["견적서", "견적요청", "견적", "공급가", "부가세", "합계금액"]
     },
     {
       "name": "장애보고",
-      "priority": 4,
+      "priority": 7,
       "score_bonus": 8,
       "keywords": ["장애", "장애보고", "복구", "SLA", "지연", "재발방지"]
     },
     {
       "name": "회의자료",
-      "priority": 5,
+      "priority": 8,
       "score_bonus": 4,
       "keywords": ["회의", "회의자료", "회의록", "아젠다", "논의사항", "참석자"]
     },
     {
       "name": "업무협조",
-      "priority": 6,
+      "priority": 9,
       "score_bonus": 4,
       "keywords": ["업무협조", "협조", "검토요청", "확인요청"]
     }
@@ -86,6 +104,11 @@
     {"keyword": "자동연장", "category": "계약리스크", "weight": 10, "severity": "LOW", "action": "계약 만료일 확인 필요"},
     {"keyword": "해지", "category": "계약리스크", "weight": 10, "severity": "MEDIUM", "action": "법무 검토 권장"},
     {"keyword": "보안점검", "category": "보안리스크", "weight": 15, "severity": "MEDIUM", "action": "보안 담당 검토 권장"},
+    {"keyword": "보안 점검", "category": "보안리스크", "weight": 15, "severity": "MEDIUM", "action": "보안 담당 검토 권장"},
+    {"keyword": "취약점", "category": "보안리스크", "weight": 15, "severity": "MEDIUM", "action": "보안 담당 검토 권장"},
+    {"keyword": "CVE", "category": "보안리스크", "weight": 15, "severity": "HIGH", "action": "보안 담당 검토 권장"},
+    {"keyword": "패치", "category": "보안리스크", "weight": 10, "severity": "LOW", "action": "보안 담당 검토 권장"},
+    {"keyword": "대외비", "category": "보안리스크", "weight": 10, "severity": "MEDIUM", "action": "외부 공유 전 내부 검토 필요"},
     {"keyword": "개인정보", "category": "보안리스크", "weight": 15, "severity": "MEDIUM", "action": "보안 담당 검토 권장"},
     {"keyword": "접근권한", "category": "보안리스크", "weight": 10, "severity": "MEDIUM", "action": "보안 담당 검토 권장"},
     {"keyword": "암호화", "category": "보안리스크", "weight": 10, "severity": "LOW", "action": "보안 담당 검토 권장"},
@@ -97,15 +120,26 @@
     {"keyword": "제출기한", "category": "일정리스크", "weight": 10, "severity": "MEDIUM", "action": "우선 회신 필요"},
     {"keyword": "긴급", "category": "일정리스크", "weight": 10, "severity": "MEDIUM", "action": "우선 회신 필요"},
     {"keyword": "회신", "category": "일정리스크", "weight": 5, "severity": "LOW", "action": "우선 회신 필요"},
+    {"keyword": "금일", "category": "일정리스크", "weight": 10, "severity": "MEDIUM", "action": "우선 회신 필요"},
+    {"keyword": "빠른", "category": "일정리스크", "weight": 5, "severity": "LOW", "action": "우선 회신 필요"},
     {"keyword": "RFP", "category": "수주기회", "weight": 10, "severity": "LOW", "action": "제안 검토 권장"},
     {"keyword": "제안요청서", "category": "수주기회", "weight": 10, "severity": "LOW", "action": "제안 검토 권장"},
     {"keyword": "제안요청", "category": "수주기회", "weight": 10, "severity": "LOW", "action": "제안 검토 권장"},
     {"keyword": "입찰", "category": "수주기회", "weight": 10, "severity": "LOW", "action": "제안 검토 권장"},
     {"keyword": "견적요청", "category": "매출기회", "weight": 10, "severity": "LOW", "action": "견적 확인 필요"},
     {"keyword": "견적", "category": "매출기회", "weight": 8, "severity": "LOW", "action": "견적 확인 필요"},
+    {"keyword": "세금계산서", "category": "재무리스크", "weight": 15, "severity": "MEDIUM", "action": "재무/정산 확인 필요"},
+    {"keyword": "정산", "category": "재무리스크", "weight": 10, "severity": "MEDIUM", "action": "재무/정산 확인 필요"},
+    {"keyword": "청구", "category": "재무리스크", "weight": 10, "severity": "LOW", "action": "재무/정산 확인 필요"},
+    {"keyword": "감사", "category": "재무리스크", "weight": 10, "severity": "MEDIUM", "action": "재무/정산 확인 필요"},
     {"keyword": "공급가", "category": "재무리스크", "weight": 5, "severity": "LOW", "action": "견적 확인 필요"},
+    {"keyword": "공급가액", "category": "재무리스크", "weight": 5, "severity": "LOW", "action": "재무/정산 확인 필요"},
     {"keyword": "부가세", "category": "재무리스크", "weight": 5, "severity": "LOW", "action": "견적 확인 필요"},
+    {"keyword": "세액", "category": "재무리스크", "weight": 5, "severity": "LOW", "action": "재무/정산 확인 필요"},
     {"keyword": "계약금액", "category": "재무리스크", "weight": 5, "severity": "LOW", "action": "재무/견적 확인 필요"},
+    {"keyword": "외부 공유", "category": "일반업무", "weight": 5, "severity": "LOW", "action": "내부 검토 후 공유 필요"},
+    {"keyword": "수정본", "category": "수주기회", "weight": 5, "severity": "LOW", "action": "제안 검토 권장"},
+    {"keyword": "피드백", "category": "수주기회", "weight": 5, "severity": "LOW", "action": "제안 검토 권장"},
     {"keyword": "회의", "category": "일반업무", "weight": 3, "severity": "LOW", "action": "담당자 확인 필요"},
     {"keyword": "참석자", "category": "일반업무", "weight": 3, "severity": "LOW", "action": "담당자 확인 필요"}
   ],
