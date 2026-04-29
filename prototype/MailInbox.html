@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Mail Inbox - AhnHyunjun Mail Reader</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" />
+    <link rel="stylesheet" href="./assets/app-ui.css" />
+    <script src="./assets/app.js" defer></script>
+  </head>
+  <body data-page="inbox">
+    <div class="app">
+      <aside class="sidebar">
+        <a class="brand" href="./MailInbox.html" aria-label="AhnHyunjun Mail Reader">
+          <div class="brand-mark"><span class="material-symbols-outlined">radar</span></div>
+          <div>
+            <h1 class="brand-title">AhnHyunjun</h1>
+            <p class="brand-subtitle">Mail Reader</p>
+          </div>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav-link active" href="./MailInbox.html"><span class="material-symbols-outlined">inbox</span>Smart Mail Inbox</a>
+          <a class="nav-link" href="./MailDetail.html"><span class="material-symbols-outlined">description</span>Mail Detail</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="reviewer">
+            <div class="avatar">MR</div>
+            <div>
+              <strong>문서 검토 담당자</strong>
+              <span>reviewer@company.com</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <div class="product-title">
+            <h1>AhnHyunjun Mail Reader</h1>
+            <span>메일/PDF 텍스트 마이닝 기반 업무 우선순위 PoC</span>
+          </div>
+          <div class="top-actions">
+            <button class="button primary" id="runAnalysis"><span class="material-symbols-outlined">sync</span>메일 수집 실행</button>
+          </div>
+        </header>
+
+        <main class="page" data-error-target>
+          <section class="page-header">
+            <div>
+              <p class="eyebrow">Primary Workspace</p>
+              <h2 class="page-title">Smart Mail Inbox</h2>
+              <p class="page-desc">더미 메일과 PDF 추출 텍스트를 전처리, 청킹, 토큰화, 빈도 분석한 뒤 먼저 확인할 문서를 정렬합니다.</p>
+            </div>
+            <div class="searchbox">
+              <span class="material-symbols-outlined">search</span>
+              <input id="mailSearch" type="search" placeholder="제목, 발신자, 키워드 검색" aria-label="검색" />
+            </div>
+          </section>
+
+          <section class="mini-kpi-grid" aria-label="분석 요약">
+            <article class="mini-kpi">
+              <span>메일 샘플</span>
+              <strong id="mailCount">-</strong>
+            </article>
+            <article class="mini-kpi">
+              <span>PDF 텍스트</span>
+              <strong id="pdfCount">-</strong>
+            </article>
+            <article class="mini-kpi">
+              <span>생성 청크</span>
+              <strong id="chunkCount">-</strong>
+            </article>
+            <article class="mini-kpi danger">
+              <span>HIGH 문서</span>
+              <strong id="highCount">-</strong>
+            </article>
+          </section>
+
+          <section class="panel flow-panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">텍스트 마이닝 처리 흐름</h3>
+                <p class="panel-subtitle">수업 5장 범위에 맞춰 전처리, 토큰화, 불용어 제거, 빈도 분석, Regex 추출을 사용합니다.</p>
+              </div>
+              <span class="source-pill">기준일 <span id="analysisBaseDate">-</span></span>
+            </div>
+            <div class="method-steps" id="methodSteps"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">처리 우선순위 목록</h3>
+                <p class="panel-subtitle">점수는 마감일, 문서 유형, 탐지 키워드, 탐지 출처를 조합한 룰 기반 결과입니다.</p>
+              </div>
+              <span class="source-pill" id="resultCount">-</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="mail-table">
+                <thead>
+                  <tr>
+                    <th>위험도</th>
+                    <th>점수</th>
+                    <th>업무분류</th>
+                    <th>메일 / 발신자</th>
+                    <th>문서유형</th>
+                    <th>마감</th>
+                    <th>탐지 출처</th>
+                    <th>인사이트 요약</th>
+                    <th>추천 액션</th>
+                  </tr>
+                </thead>
+                <tbody id="mailRows">
+                  <tr>
+                    <td colspan="9">
+                      <div class="empty-state">
+                        <strong>분석 결과를 불러오는 중입니다.</strong>
+                        <span>../data/processed/analysis_results.json을 읽고 있습니다.</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel-body panel-footer">
+              <span class="footer-note" id="runStatus">현재 화면은 더미 데이터 처리 결과를 표시합니다.</span>
+              <span class="footer-note">최종 판단은 담당자 검토가 필요합니다.</span>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

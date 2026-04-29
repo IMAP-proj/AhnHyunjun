@@ -1,0 +1,1471 @@
+{
+  "generated_at": "2026-04-29T10:40:36",
+  "analysis_base_date": "2026-04-28",
+  "method": {
+    "name": "룰 기반 텍스트 마이닝",
+    "steps": [
+      "정규화",
+      "문장 분리",
+      "청킹",
+      "토큰화",
+      "불용어 제거",
+      "빈도 분석",
+      "Regex 추출",
+      "키워드 점수화"
+    ],
+    "note": "첨부 PDF는 실제 PDF 파일 대신 PDF 텍스트 추출이 끝난 상태의 더미 텍스트를 사용한다."
+  },
+  "summary": {
+    "mail_count": 4,
+    "pdf_count": 4,
+    "chunk_count": 18,
+    "high_count": 2,
+    "medium_count": 1,
+    "low_count": 1
+  },
+  "items": [
+    {
+      "mail_id": "mail-001",
+      "subject": "[긴급] 2026년 하반기 공급망 유지보수 계약 갱신 건",
+      "sender": "vendor.admin@partner.com",
+      "received_at": "2026-04-28 09:12",
+      "attachment_name": "2026_하반기_공급계약서_draft_v2.pdf",
+      "page_count": 3,
+      "document_type": "계약서",
+      "business_category": "계약리스크",
+      "deadline": "2026-04-30",
+      "deadline_label": "D-2",
+      "detection_source": "메일+PDF",
+      "priority_score": 92,
+      "risk_level": "HIGH",
+      "recommended_action": "법무 검토 권장",
+      "insight_summary": "계약리스크 후보입니다. 주요 근거는 긴급, 회신, 위약금이며, 마감은 D-2입니다. 추천 액션은 법무 검토 권장입니다.",
+      "top_keywords": [
+        {
+          "term": "계약",
+          "count": 8
+        },
+        {
+          "term": "공급망",
+          "count": 3
+        },
+        {
+          "term": "유지보수",
+          "count": 3
+        },
+        {
+          "term": "갱신",
+          "count": 3
+        },
+        {
+          "term": "2026년",
+          "count": 2
+        },
+        {
+          "term": "하반기",
+          "count": 2
+        }
+      ],
+      "business_info": [
+        {
+          "label": "마감일",
+          "value": "2026-04-30",
+          "source": "Regex 날짜 추출"
+        },
+        {
+          "label": "금액",
+          "value": "500,000,000원",
+          "source": "Regex 금액 추출"
+        },
+        {
+          "label": "이메일",
+          "value": "legal@partner.com",
+          "source": "Regex 이메일 추출"
+        },
+        {
+          "label": "전화번호",
+          "value": "02-1234-5678",
+          "source": "Regex 전화번호 추출"
+        },
+        {
+          "label": "문서번호",
+          "value": "CONT-2026-1088A",
+          "source": "Regex 문서번호 추출"
+        }
+      ],
+      "evidence": [
+        {
+          "keyword": "긴급",
+          "category": "일정리스크",
+          "severity": "MEDIUM",
+          "weight": 10,
+          "action": "우선 회신 필요",
+          "source_type": "mail_subject",
+          "source_label": "메일 제목",
+          "location": "메일 제목",
+          "context": "긴급 2026년 하반기 공급망 유지보수 계약 갱신 건"
+        },
+        {
+          "keyword": "회신",
+          "category": "일정리스크",
+          "severity": "LOW",
+          "weight": 5,
+          "action": "우선 회신 필요",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "안녕하세요 2026년 하반기 공급망 유지보수 계약 갱신 건으로 계약서 초안 검토 요청드립니다 이번 주 내 법무 검토 후 2026-04-30까지 회신 부탁드립니다 담당자 legal@partner.com, 연락처 02-1234-5678 입니다"
+        },
+        {
+          "keyword": "위약금",
+          "category": "계약리스크",
+          "severity": "HIGH",
+          "weight": 20,
+          "action": "법무 검토 권장",
+          "source_type": "pdf_text",
+          "source_label": "2026_하반기_공급계약서_draft_v2.pdf",
+          "location": "PDF 2p",
+          "context": "제12조 위약금. 계약 파기 시 귀책 사유가 있는 당사자는 상대방에게 계약 총액의 30%를 위약금으로 지급하여야 한다 제15조 손해배상. 계약 불이행으로 인한 손해배상 책임은 공급자에게 있다"
+        },
+        {
+          "keyword": "손해배상",
+          "category": "계약리스크",
+          "severity": "MEDIUM",
+          "weight": 20,
+          "action": "법무 검토 권장",
+          "source_type": "pdf_text",
+          "source_label": "2026_하반기_공급계약서_draft_v2.pdf",
+          "location": "PDF 2p",
+          "context": "제12조 위약금. 계약 파기 시 귀책 사유가 있는 당사자는 상대방에게 계약 총액의 30%를 위약금으로 지급하여야 한다 제15조 손해배상. 계약 불이행으로 인한 손해배상 책임은 공급자에게 있다"
+        },
+        {
+          "keyword": "자동연장",
+          "category": "계약리스크",
+          "severity": "LOW",
+          "weight": 10,
+          "action": "계약 만료일 확인 필요",
+          "source_type": "pdf_text",
+          "source_label": "2026_하반기_공급계약서_draft_v2.pdf",
+          "location": "PDF 3p",
+          "context": "서비스 수준 협약 및 보안점검 결과에 따라 차기 계약 갱신 여부를 결정한다 만료 30일 전 별도 통보가 없으면 계약은 동일 조건으로 1년 자동연장된다"
+        },
+        {
+          "keyword": "보안점검",
+          "category": "보안리스크",
+          "severity": "MEDIUM",
+          "weight": 15,
+          "action": "보안 담당 검토 권장",
+          "source_type": "pdf_text",
+          "source_label": "2026_하반기_공급계약서_draft_v2.pdf",
+          "location": "PDF 3p",
+          "context": "서비스 수준 협약 및 보안점검 결과에 따라 차기 계약 갱신 여부를 결정한다 만료 30일 전 별도 통보가 없으면 계약은 동일 조건으로 1년 자동연장된다"
+        }
+      ],
+      "preprocess_summary": {
+        "raw_length": 473,
+        "clean_length": 471,
+        "chunk_count": 5,
+        "token_count": 83,
+        "unique_token_count": 66,
+        "stopword_removed": true
+      },
+      "chunks": [
+        {
+          "chunk_id": "메일 제목-01",
+          "source_type": "mail_subject",
+          "source_label": "메일 제목",
+          "page": null,
+          "original_text": "긴급 2026년 하반기 공급망 유지보수 계약 갱신 건",
+          "clean_text": "긴급 2026년 하반기 공급망 유지보수 계약 갱신 건",
+          "tokens": [
+            "긴급",
+            "2026년",
+            "하반기",
+            "공급망",
+            "유지보수",
+            "계약",
+            "갱신"
+          ],
+          "token_count": 7,
+          "top_terms": [
+            {
+              "term": "긴급",
+              "count": 1
+            },
+            {
+              "term": "2026년",
+              "count": 1
+            },
+            {
+              "term": "하반기",
+              "count": 1
+            },
+            {
+              "term": "공급망",
+              "count": 1
+            },
+            {
+              "term": "유지보수",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "메일 본문-01",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "page": null,
+          "original_text": "안녕하세요 2026년 하반기 공급망 유지보수 계약 갱신 건으로 계약서 초안 검토 요청드립니다 이번 주 내 법무 검토 후 2026-04-30까지 회신 부탁드립니다 담당자 legal@partner.com, 연락처 02-1234-5678 입니다",
+          "clean_text": "안녕하세요 2026년 하반기 공급망 유지보수 계약 갱신 건으로 계약서 초안 검토 요청드립니다 이번 주 내 법무 검토 후 2026-04-30까지 회신 부탁드립니다 담당자 legal@partner.com, 연락처 02-1234-5678 입니다",
+          "tokens": [
+            "2026년",
+            "하반기",
+            "공급망",
+            "유지보수",
+            "계약",
+            "갱신",
+            "건으로",
+            "계약서",
+            "초안",
+            "이번",
+            "법무",
+            "30까지",
+            "회신",
+            "LEGAL",
+            "PARTNER",
+            "COM",
+            "연락처"
+          ],
+          "token_count": 17,
+          "top_terms": [
+            {
+              "term": "2026년",
+              "count": 1
+            },
+            {
+              "term": "하반기",
+              "count": 1
+            },
+            {
+              "term": "공급망",
+              "count": 1
+            },
+            {
+              "term": "유지보수",
+              "count": 1
+            },
+            {
+              "term": "계약",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "2026_하반기_공급계약서_draft_v2.pdf-01",
+          "source_type": "pdf_text",
+          "source_label": "2026_하반기_공급계약서_draft_v2.pdf",
+          "page": 1,
+          "original_text": "문서번호 CONT-2026-1088A. 본 계약은 갑과 을의 공급망 유지보수 및 운영지원 업무 범위를 정의한다 계약 일자는 2026-05-01이며 계약 금액은 500,000,000원으로 한다",
+          "clean_text": "문서번호 CONT-2026-1088A. 본 계약은 갑과 을의 공급망 유지보수 및 운영지원 업무 범위를 정의한다 계약 일자는 2026-05-01이며 계약 금액은 500,000,000원으로 한다",
+          "tokens": [
+            "문서번호",
+            "CONT",
+            "1088A",
+            "계약은",
+            "갑과",
+            "을의",
+            "공급망",
+            "유지보수",
+            "운영지원",
+            "업무",
+            "범위를",
+            "정의한다",
+            "계약",
+            "일자는",
+            "01이며",
+            "계약",
+            "금액은",
+            "000원으로"
+          ],
+          "token_count": 18,
+          "top_terms": [
+            {
+              "term": "계약",
+              "count": 2
+            },
+            {
+              "term": "문서번호",
+              "count": 1
+            },
+            {
+              "term": "CONT",
+              "count": 1
+            },
+            {
+              "term": "1088A",
+              "count": 1
+            },
+            {
+              "term": "계약은",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "2026_하반기_공급계약서_draft_v2.pdf-01",
+          "source_type": "pdf_text",
+          "source_label": "2026_하반기_공급계약서_draft_v2.pdf",
+          "page": 2,
+          "original_text": "제12조 위약금. 계약 파기 시 귀책 사유가 있는 당사자는 상대방에게 계약 총액의 30%를 위약금으로 지급하여야 한다 제15조 손해배상. 계약 불이행으로 인한 손해배상 책임은 공급자에게 있다",
+          "clean_text": "제12조 위약금. 계약 파기 시 귀책 사유가 있는 당사자는 상대방에게 계약 총액의 30%를 위약금으로 지급하여야 한다 제15조 손해배상. 계약 불이행으로 인한 손해배상 책임은 공급자에게 있다",
+          "tokens": [
+            "제12조",
+            "위약금",
+            "계약",
+            "파기",
+            "귀책",
+            "사유가",
+            "당사자는",
+            "상대방에게",
+            "계약",
+            "총액의",
+            "위약금으로",
+            "지급하여야",
+            "제15조",
+            "손해배상",
+            "계약",
+            "불이행으로",
+            "인한",
+            "손해배상",
+            "책임은",
+            "공급자에게",
+            "있다"
+          ],
+          "token_count": 21,
+          "top_terms": [
+            {
+              "term": "계약",
+              "count": 3
+            },
+            {
+              "term": "손해배상",
+              "count": 2
+            },
+            {
+              "term": "제12조",
+              "count": 1
+            },
+            {
+              "term": "위약금",
+              "count": 1
+            },
+            {
+              "term": "파기",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "2026_하반기_공급계약서_draft_v2.pdf-01",
+          "source_type": "pdf_text",
+          "source_label": "2026_하반기_공급계약서_draft_v2.pdf",
+          "page": 3,
+          "original_text": "서비스 수준 협약 및 보안점검 결과에 따라 차기 계약 갱신 여부를 결정한다 만료 30일 전 별도 통보가 없으면 계약은 동일 조건으로 1년 자동연장된다",
+          "clean_text": "서비스 수준 협약 및 보안점검 결과에 따라 차기 계약 갱신 여부를 결정한다 만료 30일 전 별도 통보가 없으면 계약은 동일 조건으로 1년 자동연장된다",
+          "tokens": [
+            "서비스",
+            "수준",
+            "협약",
+            "보안점검",
+            "결과에",
+            "따라",
+            "차기",
+            "계약",
+            "갱신",
+            "여부를",
+            "결정한다",
+            "만료",
+            "30일",
+            "통보가",
+            "없으면",
+            "계약은",
+            "동일",
+            "조건으로",
+            "1년",
+            "자동연장된다"
+          ],
+          "token_count": 20,
+          "top_terms": [
+            {
+              "term": "서비스",
+              "count": 1
+            },
+            {
+              "term": "수준",
+              "count": 1
+            },
+            {
+              "term": "협약",
+              "count": 1
+            },
+            {
+              "term": "보안점검",
+              "count": 1
+            },
+            {
+              "term": "결과에",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "original_preview": "[긴급] 2026년 하반기 공급망 유지보수 계약 갱신 건\n안녕하세요. 2026년 하반기 공급망 유지보수 계약 갱신 건으로 계약서 초안 검토 요청드립니다. 이번 주 내 법무 검토 후 2026-04-30까지 회신 부탁드립니다. 담당자 legal@partner.com, 연락처 02-1234-5678 입니다.\n문서번호 CONT-2026-1088A. 본 계약은 갑과 을의 공급망 유지보수 및 운영지원 업무 범위를 정의한다. 계약 일자는 2026-05-01이며 계약 금액은 500,000,000원으로 한다.\n제12조 위약금. 계약 파기 시 귀책 사유가 있는 당사자는 상대방에게 계약 총액의 30%를 위약금으로 지급하여야 한다. 제15조 손해배상. 계약 불이행으로 인한 손해배상 책임은 공급자에게 있다.\n서비스 수준 협약 및 보안점검 결과에 따라 차기 계약 갱신 여부를 결정한다. 만료 30일 전 별도 통보가 없으면 계약은 동일 조건으로 1년 자동연장된다."
+    },
+    {
+      "mail_id": "mail-002",
+      "subject": "A기관 AI 상담시스템 RFP 송부",
+      "sender": "proc@agency-a.go.kr",
+      "received_at": "2026-04-28 10:40",
+      "attachment_name": "A기관_AI상담시스템_RFP.pdf",
+      "page_count": 4,
+      "document_type": "RFP",
+      "business_category": "수주기회",
+      "deadline": "2026-05-02",
+      "deadline_label": "D-4",
+      "detection_source": "메일+PDF",
+      "priority_score": 82,
+      "risk_level": "HIGH",
+      "recommended_action": "제안 검토 권장",
+      "insight_summary": "수주기회 후보입니다. 주요 근거는 RFP, 개인정보, 마감이며, 마감은 D-4입니다. 추천 액션은 제안 검토 권장입니다.",
+      "top_keywords": [
+        {
+          "term": "AI",
+          "count": 3
+        },
+        {
+          "term": "상담시스템",
+          "count": 3
+        },
+        {
+          "term": "RFP",
+          "count": 3
+        },
+        {
+          "term": "A기관",
+          "count": 2
+        },
+        {
+          "term": "구축",
+          "count": 2
+        },
+        {
+          "term": "제안요청서",
+          "count": 2
+        }
+      ],
+      "business_info": [
+        {
+          "label": "마감일",
+          "value": "2026-05-02",
+          "source": "Regex 날짜 추출"
+        },
+        {
+          "label": "문서번호",
+          "value": "RFP-2026-0502",
+          "source": "Regex 문서번호 추출"
+        }
+      ],
+      "evidence": [
+        {
+          "keyword": "RFP",
+          "category": "수주기회",
+          "severity": "LOW",
+          "weight": 10,
+          "action": "제안 검토 권장",
+          "source_type": "mail_subject",
+          "source_label": "메일 제목",
+          "location": "메일 제목",
+          "context": "A기관 AI 상담시스템 RFP 송부"
+        },
+        {
+          "keyword": "개인정보",
+          "category": "보안리스크",
+          "severity": "MEDIUM",
+          "weight": 15,
+          "action": "보안 담당 검토 권장",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "A기관 AI 상담시스템 구축 제안요청서 RFP 를 송부드립니다 제안서 제출 마감은 2026-05-02 18:00입니다 보안 요구사항과 개인정보 처리방침을 반드시 확인해 주세요"
+        },
+        {
+          "keyword": "마감",
+          "category": "일정리스크",
+          "severity": "MEDIUM",
+          "weight": 10,
+          "action": "우선 회신 필요",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "A기관 AI 상담시스템 구축 제안요청서 RFP 를 송부드립니다 제안서 제출 마감은 2026-05-02 18:00입니다 보안 요구사항과 개인정보 처리방침을 반드시 확인해 주세요"
+        },
+        {
+          "keyword": "RFP",
+          "category": "수주기회",
+          "severity": "LOW",
+          "weight": 10,
+          "action": "제안 검토 권장",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "A기관 AI 상담시스템 구축 제안요청서 RFP 를 송부드립니다 제안서 제출 마감은 2026-05-02 18:00입니다 보안 요구사항과 개인정보 처리방침을 반드시 확인해 주세요"
+        },
+        {
+          "keyword": "제안요청서",
+          "category": "수주기회",
+          "severity": "LOW",
+          "weight": 10,
+          "action": "제안 검토 권장",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "A기관 AI 상담시스템 구축 제안요청서 RFP 를 송부드립니다 제안서 제출 마감은 2026-05-02 18:00입니다 보안 요구사항과 개인정보 처리방침을 반드시 확인해 주세요"
+        },
+        {
+          "keyword": "제안요청",
+          "category": "수주기회",
+          "severity": "LOW",
+          "weight": 10,
+          "action": "제안 검토 권장",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "A기관 AI 상담시스템 구축 제안요청서 RFP 를 송부드립니다 제안서 제출 마감은 2026-05-02 18:00입니다 보안 요구사항과 개인정보 처리방침을 반드시 확인해 주세요"
+        },
+        {
+          "keyword": "RFP",
+          "category": "수주기회",
+          "severity": "LOW",
+          "weight": 10,
+          "action": "제안 검토 권장",
+          "source_type": "pdf_text",
+          "source_label": "A기관_AI상담시스템_RFP.pdf",
+          "location": "PDF 1p",
+          "context": "제안요청서 RFP-2026-0502. A기관은 AI 상담시스템 구축을 위한 제안서를 요청한다 주요 범위는 상담 챗봇, 관리자 화면, 상담 이력 검색, 운영 리포트이다"
+        },
+        {
+          "keyword": "제안요청서",
+          "category": "수주기회",
+          "severity": "LOW",
+          "weight": 10,
+          "action": "제안 검토 권장",
+          "source_type": "pdf_text",
+          "source_label": "A기관_AI상담시스템_RFP.pdf",
+          "location": "PDF 1p",
+          "context": "제안요청서 RFP-2026-0502. A기관은 AI 상담시스템 구축을 위한 제안서를 요청한다 주요 범위는 상담 챗봇, 관리자 화면, 상담 이력 검색, 운영 리포트이다"
+        }
+      ],
+      "preprocess_summary": {
+        "raw_length": 354,
+        "clean_length": 354,
+        "chunk_count": 5,
+        "token_count": 69,
+        "unique_token_count": 58,
+        "stopword_removed": true
+      },
+      "chunks": [
+        {
+          "chunk_id": "메일 제목-01",
+          "source_type": "mail_subject",
+          "source_label": "메일 제목",
+          "page": null,
+          "original_text": "A기관 AI 상담시스템 RFP 송부",
+          "clean_text": "A기관 AI 상담시스템 RFP 송부",
+          "tokens": [
+            "A기관",
+            "AI",
+            "상담시스템",
+            "RFP",
+            "송부"
+          ],
+          "token_count": 5,
+          "top_terms": [
+            {
+              "term": "A기관",
+              "count": 1
+            },
+            {
+              "term": "AI",
+              "count": 1
+            },
+            {
+              "term": "상담시스템",
+              "count": 1
+            },
+            {
+              "term": "RFP",
+              "count": 1
+            },
+            {
+              "term": "송부",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "메일 본문-01",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "page": null,
+          "original_text": "A기관 AI 상담시스템 구축 제안요청서 RFP 를 송부드립니다 제안서 제출 마감은 2026-05-02 18:00입니다 보안 요구사항과 개인정보 처리방침을 반드시 확인해 주세요",
+          "clean_text": "A기관 AI 상담시스템 구축 제안요청서 RFP 를 송부드립니다 제안서 제출 마감은 2026-05-02 18:00입니다 보안 요구사항과 개인정보 처리방침을 반드시 확인해 주세요",
+          "tokens": [
+            "A기관",
+            "AI",
+            "상담시스템",
+            "구축",
+            "제안요청서",
+            "RFP",
+            "송부드립니다",
+            "제안서",
+            "제출",
+            "마감은",
+            "00입니다",
+            "보안",
+            "요구사항과",
+            "개인정보",
+            "처리방침을",
+            "반드시"
+          ],
+          "token_count": 16,
+          "top_terms": [
+            {
+              "term": "A기관",
+              "count": 1
+            },
+            {
+              "term": "AI",
+              "count": 1
+            },
+            {
+              "term": "상담시스템",
+              "count": 1
+            },
+            {
+              "term": "구축",
+              "count": 1
+            },
+            {
+              "term": "제안요청서",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "A기관_AI상담시스템_RFP.pdf-01",
+          "source_type": "pdf_text",
+          "source_label": "A기관_AI상담시스템_RFP.pdf",
+          "page": 1,
+          "original_text": "제안요청서 RFP-2026-0502. A기관은 AI 상담시스템 구축을 위한 제안서를 요청한다 주요 범위는 상담 챗봇, 관리자 화면, 상담 이력 검색, 운영 리포트이다",
+          "clean_text": "제안요청서 RFP-2026-0502. A기관은 AI 상담시스템 구축을 위한 제안서를 요청한다 주요 범위는 상담 챗봇, 관리자 화면, 상담 이력 검색, 운영 리포트이다",
+          "tokens": [
+            "제안요청서",
+            "RFP",
+            "A기관은",
+            "AI",
+            "상담시스템",
+            "구축을",
+            "위한",
+            "제안서를",
+            "요청한다",
+            "주요",
+            "범위는",
+            "상담",
+            "챗봇",
+            "관리자",
+            "화면",
+            "상담",
+            "이력",
+            "검색",
+            "운영",
+            "리포트이다"
+          ],
+          "token_count": 20,
+          "top_terms": [
+            {
+              "term": "상담",
+              "count": 2
+            },
+            {
+              "term": "제안요청서",
+              "count": 1
+            },
+            {
+              "term": "RFP",
+              "count": 1
+            },
+            {
+              "term": "A기관은",
+              "count": 1
+            },
+            {
+              "term": "AI",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "A기관_AI상담시스템_RFP.pdf-01",
+          "source_type": "pdf_text",
+          "source_label": "A기관_AI상담시스템_RFP.pdf",
+          "page": 2,
+          "original_text": "제출기한은 2026-05-02이며 제안서에는 구축 일정, 투입 인력, 사업 수행 방안, 보안 대책을 포함해야 한다",
+          "clean_text": "제출기한은 2026-05-02이며 제안서에는 구축 일정, 투입 인력, 사업 수행 방안, 보안 대책을 포함해야 한다",
+          "tokens": [
+            "제출기한은",
+            "02이며",
+            "제안서에는",
+            "구축",
+            "일정",
+            "투입",
+            "인력",
+            "사업",
+            "수행",
+            "방안",
+            "보안",
+            "대책을",
+            "포함해야"
+          ],
+          "token_count": 13,
+          "top_terms": [
+            {
+              "term": "제출기한은",
+              "count": 1
+            },
+            {
+              "term": "02이며",
+              "count": 1
+            },
+            {
+              "term": "제안서에는",
+              "count": 1
+            },
+            {
+              "term": "구축",
+              "count": 1
+            },
+            {
+              "term": "일정",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "A기관_AI상담시스템_RFP.pdf-01",
+          "source_type": "pdf_text",
+          "source_label": "A기관_AI상담시스템_RFP.pdf",
+          "page": 3,
+          "original_text": "평가기준은 기술성 60점, 가격 30점, 사업관리 10점이다 개인정보는 암호화 저장해야 하며 접근권한 관리 방안을 제시해야 한다",
+          "clean_text": "평가기준은 기술성 60점, 가격 30점, 사업관리 10점이다 개인정보는 암호화 저장해야 하며 접근권한 관리 방안을 제시해야 한다",
+          "tokens": [
+            "평가기준은",
+            "기술성",
+            "60점",
+            "가격",
+            "30점",
+            "사업관리",
+            "10점이다",
+            "개인정보는",
+            "암호화",
+            "저장해야",
+            "하며",
+            "접근권한",
+            "관리",
+            "방안을",
+            "제시해야"
+          ],
+          "token_count": 15,
+          "top_terms": [
+            {
+              "term": "평가기준은",
+              "count": 1
+            },
+            {
+              "term": "기술성",
+              "count": 1
+            },
+            {
+              "term": "60점",
+              "count": 1
+            },
+            {
+              "term": "가격",
+              "count": 1
+            },
+            {
+              "term": "30점",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "original_preview": "A기관 AI 상담시스템 RFP 송부\nA기관 AI 상담시스템 구축 제안요청서(RFP)를 송부드립니다. 제안서 제출 마감은 2026-05-02 18:00입니다. 보안 요구사항과 개인정보 처리방침을 반드시 확인해 주세요.\n제안요청서 RFP-2026-0502. A기관은 AI 상담시스템 구축을 위한 제안서를 요청한다. 주요 범위는 상담 챗봇, 관리자 화면, 상담 이력 검색, 운영 리포트이다.\n제출기한은 2026-05-02이며 제안서에는 구축 일정, 투입 인력, 사업 수행 방안, 보안 대책을 포함해야 한다.\n평가기준은 기술성 60점, 가격 30점, 사업관리 10점이다. 개인정보는 암호화 저장해야 하며 접근권한 관리 방안을 제시해야 한다."
+    },
+    {
+      "mail_id": "mail-003",
+      "subject": "C제조 클라우드 전환 견적 요청",
+      "sender": "it@cmfg.com",
+      "received_at": "2026-04-28 13:25",
+      "attachment_name": "C제조_클라우드_전환_견적요청.pdf",
+      "page_count": 2,
+      "document_type": "견적서",
+      "business_category": "매출기회",
+      "deadline": "2026-05-08",
+      "deadline_label": "D-10",
+      "detection_source": "메일+PDF",
+      "priority_score": 68,
+      "risk_level": "MEDIUM",
+      "recommended_action": "견적 확인 필요",
+      "insight_summary": "매출기회 후보입니다. 주요 근거는 견적, 회신, 견적요청이며, 마감은 D-10입니다. 추천 액션은 견적 확인 필요입니다.",
+      "top_keywords": [
+        {
+          "term": "클라우드",
+          "count": 3
+        },
+        {
+          "term": "전환",
+          "count": 3
+        },
+        {
+          "term": "견적",
+          "count": 3
+        },
+        {
+          "term": "000원",
+          "count": 2
+        },
+        {
+          "term": "금액은",
+          "count": 2
+        },
+        {
+          "term": "C제조",
+          "count": 1
+        }
+      ],
+      "business_info": [
+        {
+          "label": "마감일",
+          "value": "2026-05-08",
+          "source": "Regex 날짜 추출"
+        },
+        {
+          "label": "금액",
+          "value": "120,000,000원",
+          "source": "Regex 금액 추출"
+        },
+        {
+          "label": "문서번호",
+          "value": "QUOTE-2026-0442",
+          "source": "Regex 문서번호 추출"
+        }
+      ],
+      "evidence": [
+        {
+          "keyword": "견적",
+          "category": "매출기회",
+          "severity": "LOW",
+          "weight": 8,
+          "action": "견적 확인 필요",
+          "source_type": "mail_subject",
+          "source_label": "메일 제목",
+          "location": "메일 제목",
+          "context": "C제조 클라우드 전환 견적 요청"
+        },
+        {
+          "keyword": "회신",
+          "category": "일정리스크",
+          "severity": "LOW",
+          "weight": 5,
+          "action": "우선 회신 필요",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "클라우드 전환 PoC 관련 견적 요청드립니다 2026-05-08까지 1차 견적과 공급 범위를 회신 부탁드립니다 예상 예산은 120,000,000원 수준이며 세부 금액은 협의 가능합니다"
+        },
+        {
+          "keyword": "견적",
+          "category": "매출기회",
+          "severity": "LOW",
+          "weight": 8,
+          "action": "견적 확인 필요",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "클라우드 전환 PoC 관련 견적 요청드립니다 2026-05-08까지 1차 견적과 공급 범위를 회신 부탁드립니다 예상 예산은 120,000,000원 수준이며 세부 금액은 협의 가능합니다"
+        },
+        {
+          "keyword": "견적요청",
+          "category": "매출기회",
+          "severity": "LOW",
+          "weight": 10,
+          "action": "견적 확인 필요",
+          "source_type": "pdf_text",
+          "source_label": "C제조_클라우드_전환_견적요청.pdf",
+          "location": "PDF 1p",
+          "context": "견적요청서 QUOTE-2026-0442. 클라우드 전환 대상은 사내 그룹웨어와 업무 포털이며 공급가, 부가세, 유지보수 비용을 분리하여 제출한다"
+        },
+        {
+          "keyword": "견적",
+          "category": "매출기회",
+          "severity": "LOW",
+          "weight": 8,
+          "action": "견적 확인 필요",
+          "source_type": "pdf_text",
+          "source_label": "C제조_클라우드_전환_견적요청.pdf",
+          "location": "PDF 1p",
+          "context": "견적요청서 QUOTE-2026-0442. 클라우드 전환 대상은 사내 그룹웨어와 업무 포털이며 공급가, 부가세, 유지보수 비용을 분리하여 제출한다"
+        },
+        {
+          "keyword": "공급가",
+          "category": "재무리스크",
+          "severity": "LOW",
+          "weight": 5,
+          "action": "견적 확인 필요",
+          "source_type": "pdf_text",
+          "source_label": "C제조_클라우드_전환_견적요청.pdf",
+          "location": "PDF 1p",
+          "context": "견적요청서 QUOTE-2026-0442. 클라우드 전환 대상은 사내 그룹웨어와 업무 포털이며 공급가, 부가세, 유지보수 비용을 분리하여 제출한다"
+        },
+        {
+          "keyword": "부가세",
+          "category": "재무리스크",
+          "severity": "LOW",
+          "weight": 5,
+          "action": "견적 확인 필요",
+          "source_type": "pdf_text",
+          "source_label": "C제조_클라우드_전환_견적요청.pdf",
+          "location": "PDF 1p",
+          "context": "견적요청서 QUOTE-2026-0442. 클라우드 전환 대상은 사내 그룹웨어와 업무 포털이며 공급가, 부가세, 유지보수 비용을 분리하여 제출한다"
+        },
+        {
+          "keyword": "견적",
+          "category": "매출기회",
+          "severity": "LOW",
+          "weight": 8,
+          "action": "견적 확인 필요",
+          "source_type": "pdf_text",
+          "source_label": "C제조_클라우드_전환_견적요청.pdf",
+          "location": "PDF 2p",
+          "context": "납기 일정은 2026-05-20 이전 착수를 목표로 한다 견적 금액은 120,000,000원 이내로 제안하며 검토필요 항목은 네트워크 비용과 보안 설정 비용이다"
+        }
+      ],
+      "preprocess_summary": {
+        "raw_length": 297,
+        "clean_length": 297,
+        "chunk_count": 4,
+        "token_count": 55,
+        "unique_token_count": 47,
+        "stopword_removed": true
+      },
+      "chunks": [
+        {
+          "chunk_id": "메일 제목-01",
+          "source_type": "mail_subject",
+          "source_label": "메일 제목",
+          "page": null,
+          "original_text": "C제조 클라우드 전환 견적 요청",
+          "clean_text": "C제조 클라우드 전환 견적 요청",
+          "tokens": [
+            "C제조",
+            "클라우드",
+            "전환",
+            "견적",
+            "요청"
+          ],
+          "token_count": 5,
+          "top_terms": [
+            {
+              "term": "C제조",
+              "count": 1
+            },
+            {
+              "term": "클라우드",
+              "count": 1
+            },
+            {
+              "term": "전환",
+              "count": 1
+            },
+            {
+              "term": "견적",
+              "count": 1
+            },
+            {
+              "term": "요청",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "메일 본문-01",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "page": null,
+          "original_text": "클라우드 전환 PoC 관련 견적 요청드립니다 2026-05-08까지 1차 견적과 공급 범위를 회신 부탁드립니다 예상 예산은 120,000,000원 수준이며 세부 금액은 협의 가능합니다",
+          "clean_text": "클라우드 전환 PoC 관련 견적 요청드립니다 2026-05-08까지 1차 견적과 공급 범위를 회신 부탁드립니다 예상 예산은 120,000,000원 수준이며 세부 금액은 협의 가능합니다",
+          "tokens": [
+            "클라우드",
+            "전환",
+            "POC",
+            "견적",
+            "08까지",
+            "1차",
+            "견적과",
+            "공급",
+            "범위를",
+            "회신",
+            "예상",
+            "예산은",
+            "000원",
+            "수준이며",
+            "세부",
+            "금액은",
+            "협의",
+            "가능합니다"
+          ],
+          "token_count": 18,
+          "top_terms": [
+            {
+              "term": "클라우드",
+              "count": 1
+            },
+            {
+              "term": "전환",
+              "count": 1
+            },
+            {
+              "term": "POC",
+              "count": 1
+            },
+            {
+              "term": "견적",
+              "count": 1
+            },
+            {
+              "term": "08까지",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "C제조_클라우드_전환_견적요청.pdf-01",
+          "source_type": "pdf_text",
+          "source_label": "C제조_클라우드_전환_견적요청.pdf",
+          "page": 1,
+          "original_text": "견적요청서 QUOTE-2026-0442. 클라우드 전환 대상은 사내 그룹웨어와 업무 포털이며 공급가, 부가세, 유지보수 비용을 분리하여 제출한다",
+          "clean_text": "견적요청서 QUOTE-2026-0442. 클라우드 전환 대상은 사내 그룹웨어와 업무 포털이며 공급가, 부가세, 유지보수 비용을 분리하여 제출한다",
+          "tokens": [
+            "견적요청서",
+            "QUOTE",
+            "클라우드",
+            "전환",
+            "대상은",
+            "사내",
+            "그룹웨어와",
+            "업무",
+            "포털이며",
+            "공급가",
+            "부가세",
+            "유지보수",
+            "비용을",
+            "분리하여",
+            "제출한다"
+          ],
+          "token_count": 15,
+          "top_terms": [
+            {
+              "term": "견적요청서",
+              "count": 1
+            },
+            {
+              "term": "QUOTE",
+              "count": 1
+            },
+            {
+              "term": "클라우드",
+              "count": 1
+            },
+            {
+              "term": "전환",
+              "count": 1
+            },
+            {
+              "term": "대상은",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "C제조_클라우드_전환_견적요청.pdf-01",
+          "source_type": "pdf_text",
+          "source_label": "C제조_클라우드_전환_견적요청.pdf",
+          "page": 2,
+          "original_text": "납기 일정은 2026-05-20 이전 착수를 목표로 한다 견적 금액은 120,000,000원 이내로 제안하며 검토필요 항목은 네트워크 비용과 보안 설정 비용이다",
+          "clean_text": "납기 일정은 2026-05-20 이전 착수를 목표로 한다 견적 금액은 120,000,000원 이내로 제안하며 검토필요 항목은 네트워크 비용과 보안 설정 비용이다",
+          "tokens": [
+            "납기",
+            "일정은",
+            "이전",
+            "착수를",
+            "목표로",
+            "견적",
+            "금액은",
+            "000원",
+            "이내로",
+            "제안하며",
+            "검토필요",
+            "항목은",
+            "네트워크",
+            "비용과",
+            "보안",
+            "설정",
+            "비용이다"
+          ],
+          "token_count": 17,
+          "top_terms": [
+            {
+              "term": "납기",
+              "count": 1
+            },
+            {
+              "term": "일정은",
+              "count": 1
+            },
+            {
+              "term": "이전",
+              "count": 1
+            },
+            {
+              "term": "착수를",
+              "count": 1
+            },
+            {
+              "term": "목표로",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "original_preview": "C제조 클라우드 전환 견적 요청\n클라우드 전환 PoC 관련 견적 요청드립니다. 2026-05-08까지 1차 견적과 공급 범위를 회신 부탁드립니다. 예상 예산은 120,000,000원 수준이며 세부 금액은 협의 가능합니다.\n견적요청서 QUOTE-2026-0442. 클라우드 전환 대상은 사내 그룹웨어와 업무 포털이며 공급가, 부가세, 유지보수 비용을 분리하여 제출한다.\n납기 일정은 2026-05-20 이전 착수를 목표로 한다. 견적 금액은 120,000,000원 이내로 제안하며 검토필요 항목은 네트워크 비용과 보안 설정 비용이다."
+    },
+    {
+      "mail_id": "mail-004",
+      "subject": "E사 PoC 킥오프 회의자료 공유",
+      "sender": "pm@client.com",
+      "received_at": "2026-04-28 15:10",
+      "attachment_name": "E사_PoC_킥오프_회의자료.pdf",
+      "page_count": 2,
+      "document_type": "회의자료",
+      "business_category": "일반업무",
+      "deadline": null,
+      "deadline_label": "없음",
+      "detection_source": "메일+PDF",
+      "priority_score": 35,
+      "risk_level": "LOW",
+      "recommended_action": "담당자 확인 필요",
+      "insight_summary": "일반업무 후보입니다. 주요 근거는 회의, 마감, 참석자이며, 마감 정보는 없습니다. 추천 액션은 담당자 확인 필요입니다.",
+      "top_keywords": [
+        {
+          "term": "POC",
+          "count": 3
+        },
+        {
+          "term": "회의자료",
+          "count": 3
+        },
+        {
+          "term": "킥오프",
+          "count": 2
+        },
+        {
+          "term": "금일",
+          "count": 2
+        },
+        {
+          "term": "확인이다",
+          "count": 2
+        },
+        {
+          "term": "E사",
+          "count": 1
+        }
+      ],
+      "business_info": [],
+      "evidence": [
+        {
+          "keyword": "회의",
+          "category": "일반업무",
+          "severity": "LOW",
+          "weight": 3,
+          "action": "담당자 확인 필요",
+          "source_type": "mail_subject",
+          "source_label": "메일 제목",
+          "location": "메일 제목",
+          "context": "E사 PoC 킥오프 회의자료 공유"
+        },
+        {
+          "keyword": "마감",
+          "category": "일정리스크",
+          "severity": "MEDIUM",
+          "weight": 10,
+          "action": "우선 회신 필요",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "금일 PoC 킥오프 회의자료 공유드립니다 참석자와 논의사항을 확인해 주세요 별도 마감일은 없습니다"
+        },
+        {
+          "keyword": "회의",
+          "category": "일반업무",
+          "severity": "LOW",
+          "weight": 3,
+          "action": "담당자 확인 필요",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "금일 PoC 킥오프 회의자료 공유드립니다 참석자와 논의사항을 확인해 주세요 별도 마감일은 없습니다"
+        },
+        {
+          "keyword": "참석자",
+          "category": "일반업무",
+          "severity": "LOW",
+          "weight": 3,
+          "action": "담당자 확인 필요",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "금일 PoC 킥오프 회의자료 공유드립니다 참석자와 논의사항을 확인해 주세요 별도 마감일은 없습니다"
+        },
+        {
+          "keyword": "회의",
+          "category": "일반업무",
+          "severity": "LOW",
+          "weight": 3,
+          "action": "담당자 확인 필요",
+          "source_type": "pdf_text",
+          "source_label": "E사_PoC_킥오프_회의자료.pdf",
+          "location": "PDF 1p",
+          "context": "회의자료. PoC 목표, 범위, 참석자, 담당자 역할을 정리한다 금일 논의사항은 데이터 제공 방식, 일정 협의, 담당자 확인이다"
+        },
+        {
+          "keyword": "참석자",
+          "category": "일반업무",
+          "severity": "LOW",
+          "weight": 3,
+          "action": "담당자 확인 필요",
+          "source_type": "pdf_text",
+          "source_label": "E사_PoC_킥오프_회의자료.pdf",
+          "location": "PDF 1p",
+          "context": "회의자료. PoC 목표, 범위, 참석자, 담당자 역할을 정리한다 금일 논의사항은 데이터 제공 방식, 일정 협의, 담당자 확인이다"
+        },
+        {
+          "keyword": "회의",
+          "category": "일반업무",
+          "severity": "LOW",
+          "weight": 3,
+          "action": "담당자 확인 필요",
+          "source_type": "pdf_text",
+          "source_label": "E사_PoC_킥오프_회의자료.pdf",
+          "location": "PDF 2p",
+          "context": "후속 작업은 회의록 공유와 담당자 확인이다 보안 또는 계약 리스크는 현재 문서에서 별도로 확인되지 않았다"
+        }
+      ],
+      "preprocess_summary": {
+        "raw_length": 211,
+        "clean_length": 211,
+        "chunk_count": 4,
+        "token_count": 42,
+        "unique_token_count": 35,
+        "stopword_removed": true
+      },
+      "chunks": [
+        {
+          "chunk_id": "메일 제목-01",
+          "source_type": "mail_subject",
+          "source_label": "메일 제목",
+          "page": null,
+          "original_text": "E사 PoC 킥오프 회의자료 공유",
+          "clean_text": "E사 PoC 킥오프 회의자료 공유",
+          "tokens": [
+            "E사",
+            "POC",
+            "킥오프",
+            "회의자료",
+            "공유"
+          ],
+          "token_count": 5,
+          "top_terms": [
+            {
+              "term": "E사",
+              "count": 1
+            },
+            {
+              "term": "POC",
+              "count": 1
+            },
+            {
+              "term": "킥오프",
+              "count": 1
+            },
+            {
+              "term": "회의자료",
+              "count": 1
+            },
+            {
+              "term": "공유",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "메일 본문-01",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "page": null,
+          "original_text": "금일 PoC 킥오프 회의자료 공유드립니다 참석자와 논의사항을 확인해 주세요 별도 마감일은 없습니다",
+          "clean_text": "금일 PoC 킥오프 회의자료 공유드립니다 참석자와 논의사항을 확인해 주세요 별도 마감일은 없습니다",
+          "tokens": [
+            "금일",
+            "POC",
+            "킥오프",
+            "회의자료",
+            "공유드립니다",
+            "참석자와",
+            "논의사항을",
+            "마감일은"
+          ],
+          "token_count": 8,
+          "top_terms": [
+            {
+              "term": "금일",
+              "count": 1
+            },
+            {
+              "term": "POC",
+              "count": 1
+            },
+            {
+              "term": "킥오프",
+              "count": 1
+            },
+            {
+              "term": "회의자료",
+              "count": 1
+            },
+            {
+              "term": "공유드립니다",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "E사_PoC_킥오프_회의자료.pdf-01",
+          "source_type": "pdf_text",
+          "source_label": "E사_PoC_킥오프_회의자료.pdf",
+          "page": 1,
+          "original_text": "회의자료. PoC 목표, 범위, 참석자, 담당자 역할을 정리한다 금일 논의사항은 데이터 제공 방식, 일정 협의, 담당자 확인이다",
+          "clean_text": "회의자료. PoC 목표, 범위, 참석자, 담당자 역할을 정리한다 금일 논의사항은 데이터 제공 방식, 일정 협의, 담당자 확인이다",
+          "tokens": [
+            "회의자료",
+            "POC",
+            "목표",
+            "범위",
+            "참석자",
+            "역할을",
+            "정리한다",
+            "금일",
+            "논의사항은",
+            "데이터",
+            "제공",
+            "방식",
+            "일정",
+            "협의",
+            "확인이다"
+          ],
+          "token_count": 15,
+          "top_terms": [
+            {
+              "term": "회의자료",
+              "count": 1
+            },
+            {
+              "term": "POC",
+              "count": 1
+            },
+            {
+              "term": "목표",
+              "count": 1
+            },
+            {
+              "term": "범위",
+              "count": 1
+            },
+            {
+              "term": "참석자",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "E사_PoC_킥오프_회의자료.pdf-01",
+          "source_type": "pdf_text",
+          "source_label": "E사_PoC_킥오프_회의자료.pdf",
+          "page": 2,
+          "original_text": "후속 작업은 회의록 공유와 담당자 확인이다 보안 또는 계약 리스크는 현재 문서에서 별도로 확인되지 않았다",
+          "clean_text": "후속 작업은 회의록 공유와 담당자 확인이다 보안 또는 계약 리스크는 현재 문서에서 별도로 확인되지 않았다",
+          "tokens": [
+            "후속",
+            "작업은",
+            "회의록",
+            "공유와",
+            "확인이다",
+            "보안",
+            "또는",
+            "계약",
+            "리스크는",
+            "현재",
+            "문서에서",
+            "별도로",
+            "확인되지",
+            "않았다"
+          ],
+          "token_count": 14,
+          "top_terms": [
+            {
+              "term": "후속",
+              "count": 1
+            },
+            {
+              "term": "작업은",
+              "count": 1
+            },
+            {
+              "term": "회의록",
+              "count": 1
+            },
+            {
+              "term": "공유와",
+              "count": 1
+            },
+            {
+              "term": "확인이다",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "original_preview": "E사 PoC 킥오프 회의자료 공유\n금일 PoC 킥오프 회의자료 공유드립니다. 참석자와 논의사항을 확인해 주세요. 별도 마감일은 없습니다.\n회의자료. PoC 목표, 범위, 참석자, 담당자 역할을 정리한다. 금일 논의사항은 데이터 제공 방식, 일정 협의, 담당자 확인이다.\n후속 작업은 회의록 공유와 담당자 확인이다. 보안 또는 계약 리스크는 현재 문서에서 별도로 확인되지 않았다."
+    }
+  ]
+}

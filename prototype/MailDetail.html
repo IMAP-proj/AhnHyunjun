@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mail Detail - AhnHyunjun Mail Reader</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" />
+    <link rel="stylesheet" href="./assets/app-ui.css" />
+    <script src="./assets/app.js" defer></script>
+  </head>
+  <body data-page="detail">
+    <div class="app">
+      <aside class="sidebar">
+        <a class="brand" href="./MailInbox.html" aria-label="AhnHyunjun Mail Reader">
+          <div class="brand-mark"><span class="material-symbols-outlined">radar</span></div>
+          <div>
+            <h1 class="brand-title">AhnHyunjun</h1>
+            <p class="brand-subtitle">Mail Reader</p>
+          </div>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav-link" href="./MailInbox.html"><span class="material-symbols-outlined">inbox</span>Smart Mail Inbox</a>
+          <a class="nav-link active" href="./MailDetail.html"><span class="material-symbols-outlined">description</span>Mail Detail</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="reviewer">
+            <div class="avatar">MR</div>
+            <div>
+              <strong>문서 검토 담당자</strong>
+              <span>reviewer@company.com</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <div class="product-title">
+            <h1>AhnHyunjun Mail Reader</h1>
+            <span>메일/PDF 텍스트 마이닝 기반 업무 우선순위 PoC</span>
+          </div>
+          <div class="top-actions">
+            <a class="button" href="./MailInbox.html"><span class="material-symbols-outlined">arrow_back</span>목록으로</a>
+          </div>
+        </header>
+
+        <main class="page" data-error-target>
+          <section class="page-header">
+            <div>
+              <p class="eyebrow">Evidence Report</p>
+              <h2 class="page-title">메일 상세 분석</h2>
+              <p class="page-desc">메일 본문과 PDF 추출 텍스트를 어떤 방식으로 전처리하고, 어떤 근거로 점수화했는지 확인합니다.</p>
+            </div>
+            <span class="source-pill">분석 기준일 <span id="baseDateDetail">-</span></span>
+          </section>
+
+          <section class="panel meta-card" aria-label="메일 기본 정보">
+            <div class="meta-item">
+              <span>제목</span>
+              <strong id="detailSubject">-</strong>
+            </div>
+            <div class="meta-item">
+              <span>발신자</span>
+              <strong id="detailSender">-</strong>
+            </div>
+            <div class="meta-item">
+              <span>수신일</span>
+              <strong id="detailReceived">-</strong>
+            </div>
+            <div class="meta-item">
+              <span>PDF 텍스트 소스</span>
+              <strong id="detailAttachment">-</strong>
+            </div>
+          </section>
+
+          <section class="summary-grid" aria-label="분석 요약">
+            <div class="summary-card high" id="riskCard">
+              <div class="label">위험도</div>
+              <div class="value high-text" id="detailRisk">-</div>
+            </div>
+            <div class="summary-card">
+              <div class="label">우선순위 점수</div>
+              <div class="value" id="detailScore">-</div>
+            </div>
+            <div class="summary-card">
+              <div class="label">업무분류</div>
+              <div class="value" id="detailCategory">-</div>
+            </div>
+            <div class="summary-card">
+              <div class="label">문서유형</div>
+              <div class="value" id="detailDocType">-</div>
+            </div>
+            <div class="summary-card">
+              <div class="label">마감</div>
+              <div class="value" id="detailDeadline">-</div>
+            </div>
+            <div class="summary-card">
+              <div class="label">탐지 출처</div>
+              <div class="value"><span class="source-pill" id="detailSource">-</span></div>
+            </div>
+          </section>
+
+          <section class="layout-detail">
+            <div class="stack">
+              <section class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3 class="panel-title">텍스트 마이닝 처리 결과</h3>
+                    <p class="panel-subtitle">원문을 정규화하고 문장 단위로 청킹한 뒤 토큰화와 불용어 제거를 수행했습니다.</p>
+                  </div>
+                </div>
+                <div class="mini-kpi-grid compact">
+                  <article class="mini-kpi">
+                    <span>원문 길이</span>
+                    <strong id="rawLength">-</strong>
+                  </article>
+                  <article class="mini-kpi">
+                    <span>정제 길이</span>
+                    <strong id="cleanLength">-</strong>
+                  </article>
+                  <article class="mini-kpi">
+                    <span>토큰 수</span>
+                    <strong id="tokenCount">-</strong>
+                  </article>
+                  <article class="mini-kpi">
+                    <span>청크 수</span>
+                    <strong id="chunkCountDetail">-</strong>
+                  </article>
+                </div>
+                <div class="method-steps in-panel" id="detailMethodSteps"></div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3 class="panel-title">청킹 결과</h3>
+                    <p class="panel-subtitle">메일 제목, 메일 본문, PDF 페이지별 텍스트가 분석 단위로 나뉩니다.</p>
+                  </div>
+                </div>
+                <div class="chunk-list" id="chunkList"></div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3 class="panel-title">Regex로 추출된 정보</h3>
+                    <p class="panel-subtitle">메일마다 값이 다르므로 발견된 항목만 동적으로 표시합니다.</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="business-table">
+                    <thead>
+                      <tr>
+                        <th>항목</th>
+                        <th>추출값</th>
+                        <th>추출 방식</th>
+                      </tr>
+                    </thead>
+                    <tbody id="businessRows"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3 class="panel-title">키워드 근거 문맥</h3>
+                    <p class="panel-subtitle">키워드가 어디에서 발견됐는지 메일과 PDF 출처를 분리합니다.</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="evidence-table">
+                    <thead>
+                      <tr>
+                        <th>키워드</th>
+                        <th>위험도</th>
+                        <th>가중치</th>
+                        <th>출처</th>
+                        <th>위치</th>
+                        <th>원문 문맥</th>
+                      </tr>
+                    </thead>
+                    <tbody id="evidenceRows"></tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+
+            <aside class="stack">
+              <section class="info-card warning">
+                <h3>인사이트 요약</h3>
+                <p id="insightSummary">-</p>
+              </section>
+
+              <section class="panel">
+                <div class="panel-header">
+                  <h3 class="panel-title">추천 액션</h3>
+                </div>
+                <div class="panel-body">
+                  <div class="action-card single">
+                    <strong id="recommendedAction">-</strong>
+                    <span>룰 기반 추천이며, 실제 조치 전 담당자 검토가 필요합니다.</span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3 class="panel-title">빈도 분석 TOP</h3>
+                    <p class="panel-subtitle">토큰화 후 불용어를 제거한 단어 빈도입니다.</p>
+                  </div>
+                </div>
+                <div class="panel-body">
+                  <div class="keyword-bars" id="keywordBars"></div>
+                </div>
+              </section>
+            </aside>
+          </section>
+
+          <section class="panel" style="margin-top: 24px;">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">원문 텍스트 미리보기</h3>
+                <p class="panel-subtitle">메일 본문과 PDF 추출 텍스트를 합친 분석 입력 일부입니다.</p>
+              </div>
+            </div>
+            <div class="text-preview" id="originalPreview">-</div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
