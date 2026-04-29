@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-04-29T10:40:36",
+  "generated_at": "2026-04-29T11:19:00",
   "analysis_base_date": "2026-04-28",
   "method": {
     "name": "룰 기반 텍스트 마이닝",
@@ -13,74 +13,1346 @@
       "Regex 추출",
       "키워드 점수화"
     ],
-    "note": "첨부 PDF는 실제 PDF 파일 대신 PDF 텍스트 추출이 끝난 상태의 더미 텍스트를 사용한다."
+    "note": "첨부파일에 source_pdf_path가 있으면 pypdf로 실제 PDF 텍스트를 추출하고, 없으면 text_pages에 제공된 텍스트를 사용한다."
   },
   "summary": {
     "mail_count": 4,
     "pdf_count": 4,
-    "chunk_count": 18,
+    "chunk_count": 75,
     "high_count": 2,
-    "medium_count": 1,
-    "low_count": 1
+    "medium_count": 2,
+    "low_count": 0
   },
   "items": [
     {
       "mail_id": "mail-001",
-      "subject": "[긴급] 2026년 하반기 공급망 유지보수 계약 갱신 건",
-      "sender": "vendor.admin@partner.com",
-      "received_at": "2026-04-28 09:12",
-      "attachment_name": "2026_하반기_공급계약서_draft_v2.pdf",
-      "page_count": 3,
-      "document_type": "계약서",
-      "business_category": "계약리스크",
-      "deadline": "2026-04-30",
-      "deadline_label": "D-2",
+      "subject": "회의 자료 사전 공유 및 검토 요청",
+      "sender": "security.team@nextsolution.co.kr",
+      "received_at": "2026-04-29 09:20",
+      "attachment_name": "보안점검리포트_SEC-2026-Q1.pdf",
+      "attachment_source_path": "data/sample_pdfs/security_report_SEC-2026-Q1.pdf",
+      "extraction_method": "pypdf",
+      "page_count": 2,
+      "document_type": "보안점검리포트",
+      "business_category": "보안리스크",
+      "deadline": "2026-04-10",
+      "deadline_label": "D+18",
       "detection_source": "메일+PDF",
-      "priority_score": 92,
+      "priority_score": 99,
       "risk_level": "HIGH",
-      "recommended_action": "법무 검토 권장",
-      "insight_summary": "계약리스크 후보입니다. 주요 근거는 긴급, 회신, 위약금이며, 마감은 D-2입니다. 추천 액션은 법무 검토 권장입니다.",
+      "recommended_action": "보안 담당 검토 권장",
+      "insight_summary": "보안리스크 후보입니다. 주요 근거는 회의, 회신, 금일이며, 마감은 D+18입니다. 추천 액션은 보안 담당 검토 권장입니다.",
       "top_keywords": [
         {
-          "term": "계약",
+          "term": "취약점",
+          "count": 10
+        },
+        {
+          "term": "점검",
+          "count": 9
+        },
+        {
+          "term": "조치",
           "count": 8
         },
         {
-          "term": "공급망",
-          "count": 3
-        },
-        {
-          "term": "유지보수",
-          "count": 3
-        },
-        {
-          "term": "갱신",
-          "count": 3
+          "term": "HIGH",
+          "count": 7
         },
         {
           "term": "2026년",
-          "count": 2
+          "count": 6
         },
         {
-          "term": "하반기",
-          "count": 2
+          "term": "대상",
+          "count": 6
         }
       ],
       "business_info": [
         {
           "label": "마감일",
-          "value": "2026-04-30",
+          "value": "2026-04-10",
+          "source": "Regex 날짜 추출"
+        },
+        {
+          "label": "문서번호",
+          "value": "CVE-2025-41773",
+          "source": "Regex 문서번호 추출"
+        }
+      ],
+      "evidence": [
+        {
+          "keyword": "회의",
+          "category": "일반업무",
+          "severity": "LOW",
+          "weight": 3,
+          "action": "담당자 확인 필요",
+          "source_type": "mail_subject",
+          "source_label": "메일 제목",
+          "location": "메일 제목",
+          "context": "회의 자료 사전 공유 및 검토 요청"
+        },
+        {
+          "keyword": "회신",
+          "category": "일정리스크",
+          "severity": "LOW",
+          "weight": 5,
+          "action": "우선 회신 필요",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "안녕하세요, 금일 오후 회의 관련 자료를 사전 공유드립니다 첨부파일 확인 후 주요 내용 검토 부탁드립니다 고객사 제안 내용이 포함되어 있어 수정 가능성 있으며 외부 공유 전 내부 검토가 필요합니다 의견 있으시면 회신 부탁드립니다"
+        },
+        {
+          "keyword": "금일",
+          "category": "일정리스크",
+          "severity": "MEDIUM",
+          "weight": 10,
+          "action": "우선 회신 필요",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "안녕하세요, 금일 오후 회의 관련 자료를 사전 공유드립니다 첨부파일 확인 후 주요 내용 검토 부탁드립니다 고객사 제안 내용이 포함되어 있어 수정 가능성 있으며 외부 공유 전 내부 검토가 필요합니다 의견 있으시면 회신 부탁드립니다"
+        },
+        {
+          "keyword": "외부 공유",
+          "category": "일반업무",
+          "severity": "LOW",
+          "weight": 5,
+          "action": "내부 검토 후 공유 필요",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "안녕하세요, 금일 오후 회의 관련 자료를 사전 공유드립니다 첨부파일 확인 후 주요 내용 검토 부탁드립니다 고객사 제안 내용이 포함되어 있어 수정 가능성 있으며 외부 공유 전 내부 검토가 필요합니다 의견 있으시면 회신 부탁드립니다"
+        },
+        {
+          "keyword": "회의",
+          "category": "일반업무",
+          "severity": "LOW",
+          "weight": 3,
+          "action": "담당자 확인 필요",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "안녕하세요, 금일 오후 회의 관련 자료를 사전 공유드립니다 첨부파일 확인 후 주요 내용 검토 부탁드립니다 고객사 제안 내용이 포함되어 있어 수정 가능성 있으며 외부 공유 전 내부 검토가 필요합니다 의견 있으시면 회신 부탁드립니다"
+        },
+        {
+          "keyword": "보안점검",
+          "category": "보안리스크",
+          "severity": "MEDIUM",
+          "weight": 15,
+          "action": "보안 담당 검토 권장",
+          "source_type": "pdf_text",
+          "source_label": "보안점검리포트_SEC-2026-Q1.pdf",
+          "location": "PDF 1p",
+          "context": "IT 보안 취약점 점검 보고서 2026년 1분기 정기 보안점검 결과 보고서 번호 SEC-2026-Q1 점검 기간 2026년 3월 24일 3월 27일 점검 수행 주 넥스트솔루션 보안팀 대상 시스템 주 한국제조산업 전산 인프라 보고서 등급 대외비 CONFIDENTIAL 수신처 IT팀장 최민서 / 정보보호책임자 강동훈 1."
+        },
+        {
+          "keyword": "취약점",
+          "category": "보안리스크",
+          "severity": "MEDIUM",
+          "weight": 15,
+          "action": "보안 담당 검토 권장",
+          "source_type": "pdf_text",
+          "source_label": "보안점검리포트_SEC-2026-Q1.pdf",
+          "location": "PDF 1p",
+          "context": "IT 보안 취약점 점검 보고서 2026년 1분기 정기 보안점검 결과 보고서 번호 SEC-2026-Q1 점검 기간 2026년 3월 24일 3월 27일 점검 수행 주 넥스트솔루션 보안팀 대상 시스템 주 한국제조산업 전산 인프라 보고서 등급 대외비 CONFIDENTIAL 수신처 IT팀장 최민서 / 정보보호책임자 강동훈 1."
+        },
+        {
+          "keyword": "대외비",
+          "category": "보안리스크",
+          "severity": "MEDIUM",
+          "weight": 10,
+          "action": "외부 공유 전 내부 검토 필요",
+          "source_type": "pdf_text",
+          "source_label": "보안점검리포트_SEC-2026-Q1.pdf",
+          "location": "PDF 1p",
+          "context": "IT 보안 취약점 점검 보고서 2026년 1분기 정기 보안점검 결과 보고서 번호 SEC-2026-Q1 점검 기간 2026년 3월 24일 3월 27일 점검 수행 주 넥스트솔루션 보안팀 대상 시스템 주 한국제조산업 전산 인프라 보고서 등급 대외비 CONFIDENTIAL 수신처 IT팀장 최민서 / 정보보호책임자 강동훈 1."
+        }
+      ],
+      "preprocess_summary": {
+        "raw_length": 2987,
+        "clean_length": 2923,
+        "chunk_count": 20,
+        "token_count": 570,
+        "unique_token_count": 373,
+        "stopword_removed": true
+      },
+      "chunks": [
+        {
+          "chunk_id": "메일 제목-01",
+          "source_type": "mail_subject",
+          "source_label": "메일 제목",
+          "page": null,
+          "original_text": "회의 자료 사전 공유 및 검토 요청",
+          "clean_text": "회의 자료 사전 공유 및 검토 요청",
+          "tokens": [
+            "회의",
+            "자료",
+            "사전",
+            "공유",
+            "요청"
+          ],
+          "token_count": 5,
+          "top_terms": [
+            {
+              "term": "회의",
+              "count": 1
+            },
+            {
+              "term": "자료",
+              "count": 1
+            },
+            {
+              "term": "사전",
+              "count": 1
+            },
+            {
+              "term": "공유",
+              "count": 1
+            },
+            {
+              "term": "요청",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "메일 본문-01",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "page": null,
+          "original_text": "안녕하세요, 금일 오후 회의 관련 자료를 사전 공유드립니다 첨부파일 확인 후 주요 내용 검토 부탁드립니다 고객사 제안 내용이 포함되어 있어 수정 가능성 있으며 외부 공유 전 내부 검토가 필요합니다 의견 있으시면 회신 부탁드립니다",
+          "clean_text": "안녕하세요, 금일 오후 회의 관련 자료를 사전 공유드립니다 첨부파일 확인 후 주요 내용 검토 부탁드립니다 고객사 제안 내용이 포함되어 있어 수정 가능성 있으며 외부 공유 전 내부 검토가 필요합니다 의견 있으시면 회신 부탁드립니다",
+          "tokens": [
+            "금일",
+            "오후",
+            "회의",
+            "자료를",
+            "사전",
+            "공유드립니다",
+            "첨부파일",
+            "주요",
+            "내용",
+            "고객사",
+            "제안",
+            "내용이",
+            "포함되어",
+            "있어",
+            "수정",
+            "가능성",
+            "있으며",
+            "외부",
+            "공유",
+            "내부",
+            "검토가",
+            "필요합니다",
+            "의견",
+            "있으시면",
+            "회신"
+          ],
+          "token_count": 25,
+          "top_terms": [
+            {
+              "term": "금일",
+              "count": 1
+            },
+            {
+              "term": "오후",
+              "count": 1
+            },
+            {
+              "term": "회의",
+              "count": 1
+            },
+            {
+              "term": "자료를",
+              "count": 1
+            },
+            {
+              "term": "사전",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "보안점검리포트_SEC-2026-Q1.pdf-01",
+          "source_type": "pdf_text",
+          "source_label": "보안점검리포트_SEC-2026-Q1.pdf",
+          "page": 1,
+          "original_text": "IT 보안 취약점 점검 보고서 2026년 1분기 정기 보안점검 결과 보고서 번호 SEC-2026-Q1 점검 기간 2026년 3월 24일 3월 27일 점검 수행 주 넥스트솔루션 보안팀 대상 시스템 주 한국제조산업 전산 인프라 보고서 등급 대외비 CONFIDENTIAL 수신처 IT팀장 최민서 / 정보보호책임자 강동훈 1.",
+          "clean_text": "IT 보안 취약점 점검 보고서 2026년 1분기 정기 보안점검 결과 보고서 번호 SEC-2026-Q1 점검 기간 2026년 3월 24일 3월 27일 점검 수행 주 넥스트솔루션 보안팀 대상 시스템 주 한국제조산업 전산 인프라 보고서 등급 대외비 CONFIDENTIAL 수신처 IT팀장 최민서 / 정보보호책임자 강동훈 1.",
+          "tokens": [
+            "IT",
+            "보안",
+            "취약점",
+            "점검",
+            "보고서",
+            "2026년",
+            "1분기",
+            "정기",
+            "보안점검",
+            "결과",
+            "보고서",
+            "번호",
+            "SEC",
+            "Q1",
+            "점검",
+            "기간",
+            "2026년",
+            "3월",
+            "24일",
+            "3월",
+            "27일",
+            "점검",
+            "수행",
+            "넥스트솔루션",
+            "보안팀",
+            "대상",
+            "시스템",
+            "한국제조산업",
+            "전산",
+            "인프라",
+            "보고서",
+            "등급",
+            "대외비",
+            "CONFIDENTIAL",
+            "수신처",
+            "IT팀장",
+            "최민서",
+            "정보보호책임자",
+            "강동훈"
+          ],
+          "token_count": 39,
+          "top_terms": [
+            {
+              "term": "점검",
+              "count": 3
+            },
+            {
+              "term": "보고서",
+              "count": 3
+            },
+            {
+              "term": "2026년",
+              "count": 2
+            },
+            {
+              "term": "3월",
+              "count": 2
+            },
+            {
+              "term": "IT",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "보안점검리포트_SEC-2026-Q1.pdf-02",
+          "source_type": "pdf_text",
+          "source_label": "보안점검리포트_SEC-2026-Q1.pdf",
+          "page": 1,
+          "original_text": "점검 결과 요약 Executive Summary 2026년 1분기 정기 보안 취약점 점검 결과, 총 17건의 취약점이 식별되었습니다 위험도별로는 긴급 Critical 0건, 높음 High 2건, 중간 Medium 7건, 낮음 Low 8건으로 분류됩니다 High 등급 취약점 2건은 14일 이내 즉시 조치가",
+          "clean_text": "점검 결과 요약 Executive Summary 2026년 1분기 정기 보안 취약점 점검 결과, 총 17건의 취약점이 식별되었습니다 위험도별로는 긴급 Critical 0건, 높음 High 2건, 중간 Medium 7건, 낮음 Low 8건으로 분류됩니다 High 등급 취약점 2건은 14일 이내 즉시 조치가",
+          "tokens": [
+            "점검",
+            "결과",
+            "요약",
+            "EXECUTIVE",
+            "SUMMARY",
+            "2026년",
+            "1분기",
+            "정기",
+            "보안",
+            "취약점",
+            "점검",
+            "결과",
+            "17건의",
+            "취약점이",
+            "식별되었습니다",
+            "위험도별로는",
+            "긴급",
+            "CRITICAL",
+            "0건",
+            "높음",
+            "HIGH",
+            "2건",
+            "중간",
+            "MEDIUM",
+            "7건",
+            "낮음",
+            "LOW",
+            "8건으로",
+            "분류됩니다",
+            "HIGH",
+            "등급",
+            "취약점",
+            "2건은",
+            "14일",
+            "이내",
+            "즉시",
+            "조치가"
+          ],
+          "token_count": 37,
+          "top_terms": [
+            {
+              "term": "점검",
+              "count": 2
+            },
+            {
+              "term": "결과",
+              "count": 2
+            },
+            {
+              "term": "취약점",
+              "count": 2
+            },
+            {
+              "term": "HIGH",
+              "count": 2
+            },
+            {
+              "term": "요약",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "보안점검리포트_SEC-2026-Q1.pdf-03",
+          "source_type": "pdf_text",
+          "source_label": "보안점검리포트_SEC-2026-Q1.pdf",
+          "page": 1,
+          "original_text": "요구되며, Medium 등급은 30일 이내 패치 계획 수립 및 이행이 필요합니다 위험도 건수 조치 기한 상태 Critical 긴급 0건 - 해당 없음 High 높음 2건 14일 이내 2026-04-10까지 즉시 조치 필요 Medium 중간 7건 30일 이내 2026-04-26까지 계획 수립 중 Low 낮음 8건",
+          "clean_text": "요구되며, Medium 등급은 30일 이내 패치 계획 수립 및 이행이 필요합니다 위험도 건수 조치 기한 상태 Critical 긴급 0건 - 해당 없음 High 높음 2건 14일 이내 2026-04-10까지 즉시 조치 필요 Medium 중간 7건 30일 이내 2026-04-26까지 계획 수립 중 Low 낮음 8건",
+          "tokens": [
+            "요구되며",
+            "MEDIUM",
+            "등급은",
+            "30일",
+            "이내",
+            "패치",
+            "계획",
+            "수립",
+            "이행이",
+            "필요합니다",
+            "위험도",
+            "건수",
+            "조치",
+            "기한",
+            "상태",
+            "CRITICAL",
+            "긴급",
+            "0건",
+            "없음",
+            "HIGH",
+            "높음",
+            "2건",
+            "14일",
+            "이내",
+            "10까지",
+            "즉시",
+            "조치",
+            "필요",
+            "MEDIUM",
+            "중간",
+            "7건",
+            "30일",
+            "이내",
+            "26까지",
+            "계획",
+            "수립",
+            "LOW",
+            "낮음",
+            "8건"
+          ],
+          "token_count": 39,
+          "top_terms": [
+            {
+              "term": "이내",
+              "count": 3
+            },
+            {
+              "term": "MEDIUM",
+              "count": 2
+            },
+            {
+              "term": "30일",
+              "count": 2
+            },
+            {
+              "term": "계획",
+              "count": 2
+            },
+            {
+              "term": "수립",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "chunk_id": "보안점검리포트_SEC-2026-Q1.pdf-04",
+          "source_type": "pdf_text",
+          "source_label": "보안점검리포트_SEC-2026-Q1.pdf",
+          "page": 1,
+          "original_text": "90일 이내 모니터링 합계 17건 2. High 등급 취약점 상세 HIGH-001 Apache HTTP Server 원격 코드 실행 취약점 CVE-2025-41773 대상 시스템: 웹서버 WEB-PROD-01 192.168.10.21 현재 버전: Apache 2.4.49 항목 내용 취약점 설명",
+          "clean_text": "90일 이내 모니터링 합계 17건 2. High 등급 취약점 상세 HIGH-001 Apache HTTP Server 원격 코드 실행 취약점 CVE-2025-41773 대상 시스템: 웹서버 WEB-PROD-01 192.168.10.21 현재 버전: Apache 2.4.49 항목 내용 취약점 설명",
+          "tokens": [
+            "90일",
+            "이내",
+            "모니터링",
+            "합계",
+            "17건",
+            "HIGH",
+            "등급",
+            "취약점",
+            "상세",
+            "HIGH",
+            "APACHE",
+            "HTTP",
+            "SERVER",
+            "원격",
+            "코드",
+            "실행",
+            "취약점",
+            "CVE",
+            "대상",
+            "시스템",
+            "웹서버",
+            "WEB",
+            "PROD",
+            "현재",
+            "버전",
+            "APACHE",
+            "항목",
+            "내용",
+            "취약점",
+            "설명"
+          ],
+          "token_count": 30,
+          "top_terms": [
+            {
+              "term": "취약점",
+              "count": 3
+            },
+            {
+              "term": "HIGH",
+              "count": 2
+            },
+            {
+              "term": "APACHE",
+              "count": 2
+            },
+            {
+              "term": "90일",
+              "count": 1
+            },
+            {
+              "term": "이내",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "보안점검리포트_SEC-2026-Q1.pdf-05",
+          "source_type": "pdf_text",
+          "source_label": "보안점검리포트_SEC-2026-Q1.pdf",
+          "page": 1,
+          "original_text": "Apache HTTP Server 2.4.49 버전에서 경로 조작 Path Traversal 취약점이 발견되었습니다 공격자는 인증 없이 서버의 임의 파일을 읽거나 CGI가 활성화된 경우 원격 코드 실행 RCE 이 가능합니다 위험 시나리오",
+          "clean_text": "Apache HTTP Server 2.4.49 버전에서 경로 조작 Path Traversal 취약점이 발견되었습니다 공격자는 인증 없이 서버의 임의 파일을 읽거나 CGI가 활성화된 경우 원격 코드 실행 RCE 이 가능합니다 위험 시나리오",
+          "tokens": [
+            "APACHE",
+            "HTTP",
+            "SERVER",
+            "버전에서",
+            "경로",
+            "조작",
+            "PATH",
+            "TRAVERSAL",
+            "취약점이",
+            "발견되었습니다",
+            "공격자는",
+            "인증",
+            "없이",
+            "서버의",
+            "임의",
+            "파일을",
+            "읽거나",
+            "CGI가",
+            "활성화된",
+            "경우",
+            "원격",
+            "코드",
+            "실행",
+            "RCE",
+            "가능합니다",
+            "위험",
+            "시나리오"
+          ],
+          "token_count": 27,
+          "top_terms": [
+            {
+              "term": "APACHE",
+              "count": 1
+            },
+            {
+              "term": "HTTP",
+              "count": 1
+            },
+            {
+              "term": "SERVER",
+              "count": 1
+            },
+            {
+              "term": "버전에서",
+              "count": 1
+            },
+            {
+              "term": "경로",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "보안점검리포트_SEC-2026-Q1.pdf-06",
+          "source_type": "pdf_text",
+          "source_label": "보안점검리포트_SEC-2026-Q1.pdf",
+          "page": 1,
+          "original_text": "외부 공격자가 특수 제작된 HTTP 요청을 통해 /etc/passwd, 내부 설정 파일 등 민감 정보를 탈취하거나 웹쉘을 업로드하여 내부망 횡적 이동을 시도할 수 있습니다 권고 조치",
+          "clean_text": "외부 공격자가 특수 제작된 HTTP 요청을 통해 /etc/passwd, 내부 설정 파일 등 민감 정보를 탈취하거나 웹쉘을 업로드하여 내부망 횡적 이동을 시도할 수 있습니다 권고 조치",
+          "tokens": [
+            "외부",
+            "공격자가",
+            "특수",
+            "제작된",
+            "HTTP",
+            "요청을",
+            "통해",
+            "ETC",
+            "PASSWD",
+            "내부",
+            "설정",
+            "파일",
+            "민감",
+            "정보를",
+            "탈취하거나",
+            "웹쉘을",
+            "업로드하여",
+            "내부망",
+            "횡적",
+            "이동을",
+            "시도할",
+            "권고",
+            "조치"
+          ],
+          "token_count": 23,
+          "top_terms": [
+            {
+              "term": "외부",
+              "count": 1
+            },
+            {
+              "term": "공격자가",
+              "count": 1
+            },
+            {
+              "term": "특수",
+              "count": 1
+            },
+            {
+              "term": "제작된",
+              "count": 1
+            },
+            {
+              "term": "HTTP",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "original_preview": "회의 자료 사전 공유 및 검토 요청\n안녕하세요,\n금일 오후 회의 관련 자료를 사전 공유드립니다.\n첨부파일 확인 후 주요 내용 검토 부탁드립니다.\n\n고객사 제안 내용이 포함되어 있어 수정 가능성 있으며\n외부 공유 전 내부 검토가 필요합니다.\n의견 있으시면 회신 부탁드립니다.\nIT 보안 취약점 점검 보고서\n 2026년 1분기 정기 보안점검 결과\n보고서 번호\nSEC-2026-Q1\n점검 기간\n2026년 3월 24일 ~ 3월 27일\n점검 수행\n(주)넥스트솔루션 보안팀\n대상 시스템\n(주)한국제조산업 전산 인프라\n보고서 등급\n대외비 (CONFIDENTIAL)\n수신처\nIT팀장 최민서 / 정보보호책임자 강동훈\n1. 점검 결과 요약 (Executive Summary)\n2026년 1분기 정기 보안 취약점 점검 결과, 총 17건의 취약점이 식별되었습니다. 위험도별로는 긴급(Critical) 0건,\n높음(High) 2건, 중간(Medium) 7건, 낮음(Low) 8건으로 분류됩니다. High 등급 취약점 2건은 14일 이내 즉시 조치가\n요구되며, Medium 등급은 30일 이내 패치 계획 수립 및 이행이 필요합니다.\n위험도\n건수\n조치 기한\n상태\nCritical (긴급)\n0건\n-\n해당 없음\nHigh (높음)\n2건\n14일 이내\n(2026-04-10까지)\n즉시 조치 필요\nMedium (중간)\n7건\n30일 이내\n(2026-04-26까지)\n계획 수립 중\nLow (낮"
+    },
+    {
+      "mail_id": "mail-002",
+      "subject": "[긴급] 세금계산서 발행 및 정산 요청",
+      "sender": "accounting@nextsolution.co.kr",
+      "received_at": "2026-04-29 10:05",
+      "attachment_name": "세금계산서_INV-2026-0315.pdf",
+      "attachment_source_path": "data/sample_pdfs/tax_invoice_INV-2026-0315.pdf",
+      "extraction_method": "pypdf",
+      "page_count": 2,
+      "document_type": "세금계산서",
+      "business_category": "재무리스크",
+      "deadline": "2026-04-10",
+      "deadline_label": "D+18",
+      "detection_source": "메일+PDF",
+      "priority_score": 93,
+      "risk_level": "HIGH",
+      "recommended_action": "재무/정산 확인 필요",
+      "insight_summary": "재무리스크 후보입니다. 주요 근거는 긴급, 세금계산서, 정산이며, 마감은 D+18입니다. 추천 액션은 재무/정산 확인 필요입니다.",
+      "top_keywords": [
+        {
+          "term": "2026년",
+          "count": 6
+        },
+        {
+          "term": "3월",
+          "count": 6
+        },
+        {
+          "term": "서비스",
+          "count": 6
+        },
+        {
+          "term": "세금계산서",
+          "count": 4
+        },
+        {
+          "term": "점검",
+          "count": 4
+        },
+        {
+          "term": "월정액",
+          "count": 4
+        }
+      ],
+      "business_info": [
+        {
+          "label": "마감일",
+          "value": "2026-04-10",
           "source": "Regex 날짜 추출"
         },
         {
           "label": "금액",
-          "value": "500,000,000원",
+          "value": "20,000,000, 2,000,000, 15,000,000, 1,500,000, 7,000,000, 700,000, 3,000,000, 300,000, 45,000,000원, 4,500,000원, 49,500,000원",
           "source": "Regex 금액 추출"
         },
         {
           "label": "이메일",
-          "value": "legal@partner.com",
+          "value": "billing@nextsolution.co.kr, accounting@kmf.co.kr",
           "source": "Regex 이메일 추출"
+        },
+        {
+          "label": "전화번호",
+          "value": "02-1234-5678",
+          "source": "Regex 전화번호 추출"
+        },
+        {
+          "label": "문서번호",
+          "value": "INV-2026-0315, INC-2026-0314",
+          "source": "Regex 문서번호 추출"
+        }
+      ],
+      "evidence": [
+        {
+          "keyword": "긴급",
+          "category": "일정리스크",
+          "severity": "MEDIUM",
+          "weight": 10,
+          "action": "우선 회신 필요",
+          "source_type": "mail_subject",
+          "source_label": "메일 제목",
+          "location": "메일 제목",
+          "context": "긴급 세금계산서 발행 및 정산 요청"
+        },
+        {
+          "keyword": "세금계산서",
+          "category": "재무리스크",
+          "severity": "MEDIUM",
+          "weight": 15,
+          "action": "재무/정산 확인 필요",
+          "source_type": "mail_subject",
+          "source_label": "메일 제목",
+          "location": "메일 제목",
+          "context": "긴급 세금계산서 발행 및 정산 요청"
+        },
+        {
+          "keyword": "정산",
+          "category": "재무리스크",
+          "severity": "MEDIUM",
+          "weight": 10,
+          "action": "재무/정산 확인 필요",
+          "source_type": "mail_subject",
+          "source_label": "메일 제목",
+          "location": "메일 제목",
+          "context": "긴급 세금계산서 발행 및 정산 요청"
+        },
+        {
+          "keyword": "긴급",
+          "category": "일정리스크",
+          "severity": "MEDIUM",
+          "weight": 10,
+          "action": "우선 회신 필요",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "안녕하세요, 지난 거래 건 관련 세금계산서 발행 요청드립니다 정산 일정이 촉박하여 긴급 처리 필요합니다 첨부된 거래 내역 및 금액 확인 부탁드리며 외부 감사 대비 자료로 활용될 예정입니다 금일 내 발행 가능 여부 회신 부탁드립니다"
+        },
+        {
+          "keyword": "회신",
+          "category": "일정리스크",
+          "severity": "LOW",
+          "weight": 5,
+          "action": "우선 회신 필요",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "안녕하세요, 지난 거래 건 관련 세금계산서 발행 요청드립니다 정산 일정이 촉박하여 긴급 처리 필요합니다 첨부된 거래 내역 및 금액 확인 부탁드리며 외부 감사 대비 자료로 활용될 예정입니다 금일 내 발행 가능 여부 회신 부탁드립니다"
+        },
+        {
+          "keyword": "금일",
+          "category": "일정리스크",
+          "severity": "MEDIUM",
+          "weight": 10,
+          "action": "우선 회신 필요",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "안녕하세요, 지난 거래 건 관련 세금계산서 발행 요청드립니다 정산 일정이 촉박하여 긴급 처리 필요합니다 첨부된 거래 내역 및 금액 확인 부탁드리며 외부 감사 대비 자료로 활용될 예정입니다 금일 내 발행 가능 여부 회신 부탁드립니다"
+        },
+        {
+          "keyword": "세금계산서",
+          "category": "재무리스크",
+          "severity": "MEDIUM",
+          "weight": 15,
+          "action": "재무/정산 확인 필요",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "안녕하세요, 지난 거래 건 관련 세금계산서 발행 요청드립니다 정산 일정이 촉박하여 긴급 처리 필요합니다 첨부된 거래 내역 및 금액 확인 부탁드리며 외부 감사 대비 자료로 활용될 예정입니다 금일 내 발행 가능 여부 회신 부탁드립니다"
+        },
+        {
+          "keyword": "정산",
+          "category": "재무리스크",
+          "severity": "MEDIUM",
+          "weight": 10,
+          "action": "재무/정산 확인 필요",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "안녕하세요, 지난 거래 건 관련 세금계산서 발행 요청드립니다 정산 일정이 촉박하여 긴급 처리 필요합니다 첨부된 거래 내역 및 금액 확인 부탁드리며 외부 감사 대비 자료로 활용될 예정입니다 금일 내 발행 가능 여부 회신 부탁드립니다"
+        }
+      ],
+      "preprocess_summary": {
+        "raw_length": 1553,
+        "clean_length": 1510,
+        "chunk_count": 11,
+        "token_count": 273,
+        "unique_token_count": 195,
+        "stopword_removed": true
+      },
+      "chunks": [
+        {
+          "chunk_id": "메일 제목-01",
+          "source_type": "mail_subject",
+          "source_label": "메일 제목",
+          "page": null,
+          "original_text": "긴급 세금계산서 발행 및 정산 요청",
+          "clean_text": "긴급 세금계산서 발행 및 정산 요청",
+          "tokens": [
+            "긴급",
+            "세금계산서",
+            "발행",
+            "정산",
+            "요청"
+          ],
+          "token_count": 5,
+          "top_terms": [
+            {
+              "term": "긴급",
+              "count": 1
+            },
+            {
+              "term": "세금계산서",
+              "count": 1
+            },
+            {
+              "term": "발행",
+              "count": 1
+            },
+            {
+              "term": "정산",
+              "count": 1
+            },
+            {
+              "term": "요청",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "메일 본문-01",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "page": null,
+          "original_text": "안녕하세요, 지난 거래 건 관련 세금계산서 발행 요청드립니다 정산 일정이 촉박하여 긴급 처리 필요합니다 첨부된 거래 내역 및 금액 확인 부탁드리며 외부 감사 대비 자료로 활용될 예정입니다 금일 내 발행 가능 여부 회신 부탁드립니다",
+          "clean_text": "안녕하세요, 지난 거래 건 관련 세금계산서 발행 요청드립니다 정산 일정이 촉박하여 긴급 처리 필요합니다 첨부된 거래 내역 및 금액 확인 부탁드리며 외부 감사 대비 자료로 활용될 예정입니다 금일 내 발행 가능 여부 회신 부탁드립니다",
+          "tokens": [
+            "지난",
+            "거래",
+            "세금계산서",
+            "발행",
+            "정산",
+            "일정이",
+            "촉박하여",
+            "긴급",
+            "처리",
+            "필요합니다",
+            "첨부된",
+            "거래",
+            "내역",
+            "금액",
+            "부탁드리며",
+            "외부",
+            "감사",
+            "대비",
+            "자료로",
+            "활용될",
+            "예정입니다",
+            "금일",
+            "발행",
+            "가능",
+            "여부",
+            "회신"
+          ],
+          "token_count": 26,
+          "top_terms": [
+            {
+              "term": "거래",
+              "count": 2
+            },
+            {
+              "term": "발행",
+              "count": 2
+            },
+            {
+              "term": "지난",
+              "count": 1
+            },
+            {
+              "term": "세금계산서",
+              "count": 1
+            },
+            {
+              "term": "정산",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "세금계산서_INV-2026-0315.pdf-01",
+          "source_type": "pdf_text",
+          "source_label": "세금계산서_INV-2026-0315.pdf",
+          "page": 1,
+          "original_text": "세금계산서 공급받는자 보관용 문서번호 INV-2026-0315 작성일 2026년 3월 31일 공급 기간 2026년 3월 1일 3월 31일 지급 기한 2026년 4월 10일 구분 공급자 공급받는자 상호 주 넥스트솔루션 주 한국제조산업 대표자 박성현 이준호 사업자번호 123-81-45678 456-81-12345 업태/종목",
+          "clean_text": "세금계산서 공급받는자 보관용 문서번호 INV-2026-0315 작성일 2026년 3월 31일 공급 기간 2026년 3월 1일 3월 31일 지급 기한 2026년 4월 10일 구분 공급자 공급받는자 상호 주 넥스트솔루션 주 한국제조산업 대표자 박성현 이준호 사업자번호 123-81-45678 456-81-12345 업태/종목",
+          "tokens": [
+            "세금계산서",
+            "공급받는자",
+            "보관용",
+            "문서번호",
+            "INV",
+            "작성일",
+            "2026년",
+            "3월",
+            "31일",
+            "공급",
+            "기간",
+            "2026년",
+            "3월",
+            "1일",
+            "3월",
+            "31일",
+            "지급",
+            "기한",
+            "2026년",
+            "4월",
+            "10일",
+            "구분",
+            "공급자",
+            "공급받는자",
+            "상호",
+            "넥스트솔루션",
+            "한국제조산업",
+            "대표자",
+            "박성현",
+            "이준호",
+            "사업자번호",
+            "업태",
+            "종목"
+          ],
+          "token_count": 33,
+          "top_terms": [
+            {
+              "term": "2026년",
+              "count": 3
+            },
+            {
+              "term": "3월",
+              "count": 3
+            },
+            {
+              "term": "공급받는자",
+              "count": 2
+            },
+            {
+              "term": "31일",
+              "count": 2
+            },
+            {
+              "term": "세금계산서",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "세금계산서_INV-2026-0315.pdf-02",
+          "source_type": "pdf_text",
+          "source_label": "세금계산서_INV-2026-0315.pdf",
+          "page": 1,
+          "original_text": "정보통신업 / IT서비스 제조업 / 금속가공 주소 서울시 강남구 테헤란로 521 경기도 안산시 단원구 산업로 234 이메일 billing@nextsolution.co.kr accounting@kmf.co.kr 공급 내역 번호 품목 규격 수량 단가 공급가액 세액 1 IT 인프라 유지보수 서버 점검 2회 포함 월정액 1",
+          "clean_text": "정보통신업 / IT서비스 제조업 / 금속가공 주소 서울시 강남구 테헤란로 521 경기도 안산시 단원구 산업로 234 이메일 billing@nextsolution.co.kr accounting@kmf.co.kr 공급 내역 번호 품목 규격 수량 단가 공급가액 세액 1 IT 인프라 유지보수 서버 점검 2회 포함 월정액 1",
+          "tokens": [
+            "정보통신업",
+            "IT서비스",
+            "제조업",
+            "금속가공",
+            "주소",
+            "서울시",
+            "강남구",
+            "테헤란로",
+            "경기도",
+            "안산시",
+            "단원구",
+            "산업로",
+            "이메일",
+            "BILLING",
+            "NEXTSOLUTION",
+            "CO",
+            "KR",
+            "ACCOUNTING",
+            "KMF",
+            "CO",
+            "KR",
+            "공급",
+            "내역",
+            "번호",
+            "품목",
+            "규격",
+            "수량",
+            "단가",
+            "공급가액",
+            "세액",
+            "IT",
+            "인프라",
+            "유지보수",
+            "서버",
+            "점검",
+            "2회",
+            "포함",
+            "월정액"
+          ],
+          "token_count": 38,
+          "top_terms": [
+            {
+              "term": "CO",
+              "count": 2
+            },
+            {
+              "term": "KR",
+              "count": 2
+            },
+            {
+              "term": "정보통신업",
+              "count": 1
+            },
+            {
+              "term": "IT서비스",
+              "count": 1
+            },
+            {
+              "term": "제조업",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "세금계산서_INV-2026-0315.pdf-03",
+          "source_type": "pdf_text",
+          "source_label": "세금계산서_INV-2026-0315.pdf",
+          "page": 1,
+          "original_text": "20,000,000 20,000,000 2,000,000 2 클라우드 관리 서비스 AWS 상시 모니터링 월정액 1 15,000,000 15,000,000 1,500,000 3 보안 취약점 점검 월 1회, 보고서 포함 월정액 1 7,000,000 7,000,000 700,000 4 헬프데스크 운영 평일 09 18시 월정액",
+          "clean_text": "20,000,000 20,000,000 2,000,000 2 클라우드 관리 서비스 AWS 상시 모니터링 월정액 1 15,000,000 15,000,000 1,500,000 3 보안 취약점 점검 월 1회, 보고서 포함 월정액 1 7,000,000 7,000,000 700,000 4 헬프데스크 운영 평일 09 18시 월정액",
+          "tokens": [
+            "클라우드",
+            "관리",
+            "서비스",
+            "AWS",
+            "상시",
+            "모니터링",
+            "월정액",
+            "보안",
+            "취약점",
+            "점검",
+            "1회",
+            "보고서",
+            "포함",
+            "월정액",
+            "헬프데스크",
+            "운영",
+            "평일",
+            "18시",
+            "월정액"
+          ],
+          "token_count": 19,
+          "top_terms": [
+            {
+              "term": "월정액",
+              "count": 3
+            },
+            {
+              "term": "클라우드",
+              "count": 1
+            },
+            {
+              "term": "관리",
+              "count": 1
+            },
+            {
+              "term": "서비스",
+              "count": 1
+            },
+            {
+              "term": "AWS",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "세금계산서_INV-2026-0315.pdf-04",
+          "source_type": "pdf_text",
+          "source_label": "세금계산서_INV-2026-0315.pdf",
+          "page": 1,
+          "original_text": "1 3,000,000 3,000,000 300,000 공급가액 합계 45,000,000원 세액 합계 4,500,000원 청구 총액 49,500,000원 입금 계좌 정보 은행명 기업은행 계좌번호 123-456789-01-234 예금주 주 넥스트솔루션 지점 강남지점 지급 기한 내 미납 시 연 6%의 지연이자가 부과됩니다",
+          "clean_text": "1 3,000,000 3,000,000 300,000 공급가액 합계 45,000,000원 세액 합계 4,500,000원 청구 총액 49,500,000원 입금 계좌 정보 은행명 기업은행 계좌번호 123-456789-01-234 예금주 주 넥스트솔루션 지점 강남지점 지급 기한 내 미납 시 연 6%의 지연이자가 부과됩니다",
+          "tokens": [
+            "공급가액",
+            "합계",
+            "000원",
+            "세액",
+            "합계",
+            "000원",
+            "청구",
+            "총액",
+            "000원",
+            "입금",
+            "계좌",
+            "정보",
+            "은행명",
+            "기업은행",
+            "계좌번호",
+            "예금주",
+            "넥스트솔루션",
+            "지점",
+            "강남지점",
+            "지급",
+            "기한",
+            "미납",
+            "지연이자가",
+            "부과됩니다"
+          ],
+          "token_count": 24,
+          "top_terms": [
+            {
+              "term": "000원",
+              "count": 3
+            },
+            {
+              "term": "합계",
+              "count": 2
+            },
+            {
+              "term": "공급가액",
+              "count": 1
+            },
+            {
+              "term": "세액",
+              "count": 1
+            },
+            {
+              "term": "청구",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "세금계산서_INV-2026-0315.pdf-05",
+          "source_type": "pdf_text",
+          "source_label": "세금계산서_INV-2026-0315.pdf",
+          "page": 1,
+          "original_text": "세금계산서 관련 문의: billing@nextsolution.co.kr / 02-1234-5678",
+          "clean_text": "세금계산서 관련 문의: billing@nextsolution.co.kr / 02-1234-5678",
+          "tokens": [
+            "세금계산서",
+            "문의",
+            "BILLING",
+            "NEXTSOLUTION",
+            "CO",
+            "KR"
+          ],
+          "token_count": 6,
+          "top_terms": [
+            {
+              "term": "세금계산서",
+              "count": 1
+            },
+            {
+              "term": "문의",
+              "count": 1
+            },
+            {
+              "term": "BILLING",
+              "count": 1
+            },
+            {
+              "term": "NEXTSOLUTION",
+              "count": 1
+            },
+            {
+              "term": "CO",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "세금계산서_INV-2026-0315.pdf-01",
+          "source_type": "pdf_text",
+          "source_label": "세금계산서_INV-2026-0315.pdf",
+          "page": 2,
+          "original_text": "납품 이력 및 서비스 이행 확인서 2026년 3월 서비스 이행 실적 당월 제공된 서비스 내역 및 SLA 달성 현황을 아래와 같이 확인합니다 서비스 항목 약정 기준 실적 달성률 비고 서버 유지보수 월 2회 점검 2회 완료 3/5, 3/19 100% 정상 클라우드 가용성 99.5% 이상 99.87% 100% 정상 보안 점검",
+          "clean_text": "납품 이력 및 서비스 이행 확인서 2026년 3월 서비스 이행 실적 당월 제공된 서비스 내역 및 SLA 달성 현황을 아래와 같이 확인합니다 서비스 항목 약정 기준 실적 달성률 비고 서버 유지보수 월 2회 점검 2회 완료 3/5, 3/19 100% 정상 클라우드 가용성 99.5% 이상 99.87% 100% 정상 보안 점검",
+          "tokens": [
+            "납품",
+            "이력",
+            "서비스",
+            "이행",
+            "확인서",
+            "2026년",
+            "3월",
+            "서비스",
+            "이행",
+            "실적",
+            "당월",
+            "제공된",
+            "서비스",
+            "내역",
+            "SLA",
+            "달성",
+            "현황을",
+            "아래와",
+            "같이",
+            "확인합니다",
+            "서비스",
+            "항목",
+            "약정",
+            "기준",
+            "실적",
+            "달성률",
+            "비고",
+            "서버",
+            "유지보수",
+            "2회",
+            "점검",
+            "2회",
+            "완료",
+            "정상",
+            "클라우드",
+            "가용성",
+            "이상",
+            "정상",
+            "보안",
+            "점검"
+          ],
+          "token_count": 40,
+          "top_terms": [
+            {
+              "term": "서비스",
+              "count": 4
+            },
+            {
+              "term": "이행",
+              "count": 2
+            },
+            {
+              "term": "실적",
+              "count": 2
+            },
+            {
+              "term": "2회",
+              "count": 2
+            },
+            {
+              "term": "점검",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "original_preview": "[긴급] 세금계산서 발행 및 정산 요청\n안녕하세요,\n지난 거래 건 관련 세금계산서 발행 요청드립니다.\n정산 일정이 촉박하여 긴급 처리 필요합니다.\n\n첨부된 거래 내역 및 금액 확인 부탁드리며\n외부 감사 대비 자료로 활용될 예정입니다.\n금일 내 발행 가능 여부 회신 부탁드립니다.\n세금계산서 (공급받는자 보관용)\n문서번호\nINV-2026-0315\n작성일\n2026년 3월 31일\n공급 기간\n2026년 3월 1일 ~ 3월 31일\n지급 기한\n2026년 4월 10일\n구분\n공급자\n공급받는자\n상호\n(주)넥스트솔루션\n(주)한국제조산업\n대표자\n박성현\n이준호\n사업자번호\n123-81-45678\n456-81-12345\n업태/종목\n정보통신업 / IT서비스\n제조업 / 금속가공\n주소\n서울시 강남구 테헤란로 521\n경기도 안산시 단원구 산업로 234\n이메일\nbilling@nextsolution.co.kr\naccounting@kmf.co.kr\n■ 공급 내역\n번호\n품목\n규격\n수량\n단가\n공급가액\n세액\n1\nIT 인프라 유지보수\n(서버 점검 2회 포함)\n월정액\n1\n20,000,000\n20,000,000\n2,000,000\n2\n클라우드 관리 서비스\n(AWS 상시 모니터링)\n월정액\n1\n15,000,000\n15,000,000\n1,500,000\n3\n보안 취약점 점검\n(월 1회, 보고서 포함)\n월정액\n1\n7,000,000\n7,000,000\n700,000\n4\n헬프데스크 운영\n(평일 09"
+    },
+    {
+      "mail_id": "mail-004",
+      "subject": "[계약검토] 서비스 공급 계약서 초안 검토 요청",
+      "sender": "legal@partner.com",
+      "received_at": "2026-04-29 13:40",
+      "attachment_name": "서비스공급계약서_CONT-2026-1088A.pdf",
+      "attachment_source_path": "data/sample_pdfs/service_contract_CONT-2026-1088A.pdf",
+      "extraction_method": "pypdf",
+      "page_count": 2,
+      "document_type": "계약서",
+      "business_category": "계약리스크",
+      "deadline": "2027-03-31",
+      "deadline_label": "D-337",
+      "detection_source": "메일+PDF",
+      "priority_score": 72,
+      "risk_level": "MEDIUM",
+      "recommended_action": "법무 검토 권장",
+      "insight_summary": "계약리스크 후보입니다. 주요 근거는 보안점검, SLA, 회신이며, 마감은 D-337입니다. 추천 액션은 법무 검토 권장입니다.",
+      "top_keywords": [
+        {
+          "term": "서비스",
+          "count": 10
+        },
+        {
+          "term": "계약",
+          "count": 10
+        },
+        {
+          "term": "갱신",
+          "count": 5
+        },
+        {
+          "term": "계약서",
+          "count": 4
+        },
+        {
+          "term": "공급자",
+          "count": 4
+        },
+        {
+          "term": "넥스트솔루션",
+          "count": 4
+        }
+      ],
+      "business_info": [
+        {
+          "label": "마감일",
+          "value": "2027-03-31",
+          "source": "Regex 날짜 추출"
+        },
+        {
+          "label": "금액",
+          "value": "￦45,000,000",
+          "source": "Regex 금액 추출"
         },
         {
           "label": "전화번호",
@@ -95,15 +1367,26 @@
       ],
       "evidence": [
         {
-          "keyword": "긴급",
-          "category": "일정리스크",
+          "keyword": "보안점검",
+          "category": "보안리스크",
           "severity": "MEDIUM",
-          "weight": 10,
-          "action": "우선 회신 필요",
-          "source_type": "mail_subject",
-          "source_label": "메일 제목",
-          "location": "메일 제목",
-          "context": "긴급 2026년 하반기 공급망 유지보수 계약 갱신 건"
+          "weight": 15,
+          "action": "보안 담당 검토 권장",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "안녕하세요, 서비스 공급 계약서 초안 검토 요청드립니다 계약 금액, 보안점검 조항, SLA 조건, 계약 갱신 조건을 중심으로 확인 부탁드립니다 고객사와 협의 전 내부 법무 검토가 필요하며, 검토 의견은 금주 내 회신 부탁드립니다"
+        },
+        {
+          "keyword": "SLA",
+          "category": "운영리스크",
+          "severity": "MEDIUM",
+          "weight": 15,
+          "action": "운영팀 확인 필요",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "안녕하세요, 서비스 공급 계약서 초안 검토 요청드립니다 계약 금액, 보안점검 조항, SLA 조건, 계약 갱신 조건을 중심으로 확인 부탁드립니다 고객사와 협의 전 내부 법무 검토가 필요하며, 검토 의견은 금주 내 회신 부탁드립니다"
         },
         {
           "keyword": "회신",
@@ -114,59 +1397,70 @@
           "source_type": "mail_body",
           "source_label": "메일 본문",
           "location": "메일 본문",
-          "context": "안녕하세요 2026년 하반기 공급망 유지보수 계약 갱신 건으로 계약서 초안 검토 요청드립니다 이번 주 내 법무 검토 후 2026-04-30까지 회신 부탁드립니다 담당자 legal@partner.com, 연락처 02-1234-5678 입니다"
+          "context": "안녕하세요, 서비스 공급 계약서 초안 검토 요청드립니다 계약 금액, 보안점검 조항, SLA 조건, 계약 갱신 조건을 중심으로 확인 부탁드립니다 고객사와 협의 전 내부 법무 검토가 필요하며, 검토 의견은 금주 내 회신 부탁드립니다"
         },
         {
-          "keyword": "위약금",
-          "category": "계약리스크",
-          "severity": "HIGH",
-          "weight": 20,
-          "action": "법무 검토 권장",
-          "source_type": "pdf_text",
-          "source_label": "2026_하반기_공급계약서_draft_v2.pdf",
-          "location": "PDF 2p",
-          "context": "제12조 위약금. 계약 파기 시 귀책 사유가 있는 당사자는 상대방에게 계약 총액의 30%를 위약금으로 지급하여야 한다 제15조 손해배상. 계약 불이행으로 인한 손해배상 책임은 공급자에게 있다"
-        },
-        {
-          "keyword": "손해배상",
-          "category": "계약리스크",
-          "severity": "MEDIUM",
-          "weight": 20,
-          "action": "법무 검토 권장",
-          "source_type": "pdf_text",
-          "source_label": "2026_하반기_공급계약서_draft_v2.pdf",
-          "location": "PDF 2p",
-          "context": "제12조 위약금. 계약 파기 시 귀책 사유가 있는 당사자는 상대방에게 계약 총액의 30%를 위약금으로 지급하여야 한다 제15조 손해배상. 계약 불이행으로 인한 손해배상 책임은 공급자에게 있다"
-        },
-        {
-          "keyword": "자동연장",
-          "category": "계약리스크",
-          "severity": "LOW",
-          "weight": 10,
-          "action": "계약 만료일 확인 필요",
-          "source_type": "pdf_text",
-          "source_label": "2026_하반기_공급계약서_draft_v2.pdf",
-          "location": "PDF 3p",
-          "context": "서비스 수준 협약 및 보안점검 결과에 따라 차기 계약 갱신 여부를 결정한다 만료 30일 전 별도 통보가 없으면 계약은 동일 조건으로 1년 자동연장된다"
-        },
-        {
-          "keyword": "보안점검",
+          "keyword": "보안 점검",
           "category": "보안리스크",
           "severity": "MEDIUM",
           "weight": 15,
           "action": "보안 담당 검토 권장",
           "source_type": "pdf_text",
-          "source_label": "2026_하반기_공급계약서_draft_v2.pdf",
-          "location": "PDF 3p",
-          "context": "서비스 수준 협약 및 보안점검 결과에 따라 차기 계약 갱신 여부를 결정한다 만료 30일 전 별도 통보가 없으면 계약은 동일 조건으로 1년 자동연장된다"
+          "source_label": "서비스공급계약서_CONT-2026-1088A.pdf",
+          "location": "PDF 1p",
+          "context": "서버 유지보수 온프레미스 서버 점검 및 패치 관리 월 2회 긴급 출동 포함 클라우드 관리 AWS 인프라 모니터링 및 비용 최적화 상시 SLA 99.5% 보장 보안 점검 취약점 스캔 및 침해 사고 대응 월 1회 보고서 제출 헬프데스크 장애 접수 및 1차 기술 지원 평일 09-18시 티켓 시스템 운영"
+        },
+        {
+          "keyword": "취약점",
+          "category": "보안리스크",
+          "severity": "MEDIUM",
+          "weight": 15,
+          "action": "보안 담당 검토 권장",
+          "source_type": "pdf_text",
+          "source_label": "서비스공급계약서_CONT-2026-1088A.pdf",
+          "location": "PDF 1p",
+          "context": "서버 유지보수 온프레미스 서버 점검 및 패치 관리 월 2회 긴급 출동 포함 클라우드 관리 AWS 인프라 모니터링 및 비용 최적화 상시 SLA 99.5% 보장 보안 점검 취약점 스캔 및 침해 사고 대응 월 1회 보고서 제출 헬프데스크 장애 접수 및 1차 기술 지원 평일 09-18시 티켓 시스템 운영"
+        },
+        {
+          "keyword": "패치",
+          "category": "보안리스크",
+          "severity": "LOW",
+          "weight": 10,
+          "action": "보안 담당 검토 권장",
+          "source_type": "pdf_text",
+          "source_label": "서비스공급계약서_CONT-2026-1088A.pdf",
+          "location": "PDF 1p",
+          "context": "서버 유지보수 온프레미스 서버 점검 및 패치 관리 월 2회 긴급 출동 포함 클라우드 관리 AWS 인프라 모니터링 및 비용 최적화 상시 SLA 99.5% 보장 보안 점검 취약점 스캔 및 침해 사고 대응 월 1회 보고서 제출 헬프데스크 장애 접수 및 1차 기술 지원 평일 09-18시 티켓 시스템 운영"
+        },
+        {
+          "keyword": "SLA",
+          "category": "운영리스크",
+          "severity": "MEDIUM",
+          "weight": 15,
+          "action": "운영팀 확인 필요",
+          "source_type": "pdf_text",
+          "source_label": "서비스공급계약서_CONT-2026-1088A.pdf",
+          "location": "PDF 1p",
+          "context": "서버 유지보수 온프레미스 서버 점검 및 패치 관리 월 2회 긴급 출동 포함 클라우드 관리 AWS 인프라 모니터링 및 비용 최적화 상시 SLA 99.5% 보장 보안 점검 취약점 스캔 및 침해 사고 대응 월 1회 보고서 제출 헬프데스크 장애 접수 및 1차 기술 지원 평일 09-18시 티켓 시스템 운영"
+        },
+        {
+          "keyword": "장애",
+          "category": "운영리스크",
+          "severity": "MEDIUM",
+          "weight": 10,
+          "action": "운영팀 확인 필요",
+          "source_type": "pdf_text",
+          "source_label": "서비스공급계약서_CONT-2026-1088A.pdf",
+          "location": "PDF 1p",
+          "context": "서버 유지보수 온프레미스 서버 점검 및 패치 관리 월 2회 긴급 출동 포함 클라우드 관리 AWS 인프라 모니터링 및 비용 최적화 상시 SLA 99.5% 보장 보안 점검 취약점 스캔 및 침해 사고 대응 월 1회 보고서 제출 헬프데스크 장애 접수 및 1차 기술 지원 평일 09-18시 티켓 시스템 운영"
         }
       ],
       "preprocess_summary": {
-        "raw_length": 473,
-        "clean_length": 471,
-        "chunk_count": 5,
-        "token_count": 83,
-        "unique_token_count": 66,
+        "raw_length": 1911,
+        "clean_length": 1866,
+        "chunk_count": 14,
+        "token_count": 380,
+        "unique_token_count": 286,
         "stopword_removed": true
       },
       "chunks": [
@@ -175,37 +1469,36 @@
           "source_type": "mail_subject",
           "source_label": "메일 제목",
           "page": null,
-          "original_text": "긴급 2026년 하반기 공급망 유지보수 계약 갱신 건",
-          "clean_text": "긴급 2026년 하반기 공급망 유지보수 계약 갱신 건",
+          "original_text": "계약검토 서비스 공급 계약서 초안 검토 요청",
+          "clean_text": "계약검토 서비스 공급 계약서 초안 검토 요청",
           "tokens": [
-            "긴급",
-            "2026년",
-            "하반기",
-            "공급망",
-            "유지보수",
-            "계약",
-            "갱신"
+            "계약검토",
+            "서비스",
+            "공급",
+            "계약서",
+            "초안",
+            "요청"
           ],
-          "token_count": 7,
+          "token_count": 6,
           "top_terms": [
             {
-              "term": "긴급",
+              "term": "계약검토",
               "count": 1
             },
             {
-              "term": "2026년",
+              "term": "서비스",
               "count": 1
             },
             {
-              "term": "하반기",
+              "term": "공급",
               "count": 1
             },
             {
-              "term": "공급망",
+              "term": "계약서",
               "count": 1
             },
             {
-              "term": "유지보수",
+              "term": "초안",
               "count": 1
             }
           ]
@@ -215,277 +1508,585 @@
           "source_type": "mail_body",
           "source_label": "메일 본문",
           "page": null,
-          "original_text": "안녕하세요 2026년 하반기 공급망 유지보수 계약 갱신 건으로 계약서 초안 검토 요청드립니다 이번 주 내 법무 검토 후 2026-04-30까지 회신 부탁드립니다 담당자 legal@partner.com, 연락처 02-1234-5678 입니다",
-          "clean_text": "안녕하세요 2026년 하반기 공급망 유지보수 계약 갱신 건으로 계약서 초안 검토 요청드립니다 이번 주 내 법무 검토 후 2026-04-30까지 회신 부탁드립니다 담당자 legal@partner.com, 연락처 02-1234-5678 입니다",
+          "original_text": "안녕하세요, 서비스 공급 계약서 초안 검토 요청드립니다 계약 금액, 보안점검 조항, SLA 조건, 계약 갱신 조건을 중심으로 확인 부탁드립니다 고객사와 협의 전 내부 법무 검토가 필요하며, 검토 의견은 금주 내 회신 부탁드립니다",
+          "clean_text": "안녕하세요, 서비스 공급 계약서 초안 검토 요청드립니다 계약 금액, 보안점검 조항, SLA 조건, 계약 갱신 조건을 중심으로 확인 부탁드립니다 고객사와 협의 전 내부 법무 검토가 필요하며, 검토 의견은 금주 내 회신 부탁드립니다",
           "tokens": [
-            "2026년",
-            "하반기",
-            "공급망",
-            "유지보수",
-            "계약",
-            "갱신",
-            "건으로",
+            "서비스",
+            "공급",
             "계약서",
             "초안",
-            "이번",
+            "계약",
+            "금액",
+            "보안점검",
+            "조항",
+            "SLA",
+            "조건",
+            "계약",
+            "갱신",
+            "조건을",
+            "중심으로",
+            "고객사와",
+            "협의",
+            "내부",
             "법무",
-            "30까지",
-            "회신",
-            "LEGAL",
-            "PARTNER",
-            "COM",
-            "연락처"
+            "검토가",
+            "필요하며",
+            "의견은",
+            "금주",
+            "회신"
           ],
-          "token_count": 17,
+          "token_count": 23,
+          "top_terms": [
+            {
+              "term": "계약",
+              "count": 2
+            },
+            {
+              "term": "서비스",
+              "count": 1
+            },
+            {
+              "term": "공급",
+              "count": 1
+            },
+            {
+              "term": "계약서",
+              "count": 1
+            },
+            {
+              "term": "초안",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "서비스공급계약서_CONT-2026-1088A.pdf-01",
+          "source_type": "pdf_text",
+          "source_label": "서비스공급계약서_CONT-2026-1088A.pdf",
+          "page": 1,
+          "original_text": "서비스 공급 계약서 SERVICE SUPPLY AGREEMENT 문서 번호 CONT-2026-1088A 계약일 2026년 3월 15일 공급자 주 넥스트솔루션 수요자 주 한국제조산업 계약 기간 2026년 4월 1일 2027년 3월 31일 담당자 김태영 / 02-1234-5678 제1조 목적",
+          "clean_text": "서비스 공급 계약서 SERVICE SUPPLY AGREEMENT 문서 번호 CONT-2026-1088A 계약일 2026년 3월 15일 공급자 주 넥스트솔루션 수요자 주 한국제조산업 계약 기간 2026년 4월 1일 2027년 3월 31일 담당자 김태영 / 02-1234-5678 제1조 목적",
+          "tokens": [
+            "서비스",
+            "공급",
+            "계약서",
+            "SERVICE",
+            "SUPPLY",
+            "AGREEMENT",
+            "문서",
+            "번호",
+            "CONT",
+            "1088A",
+            "계약일",
+            "2026년",
+            "3월",
+            "15일",
+            "공급자",
+            "넥스트솔루션",
+            "수요자",
+            "한국제조산업",
+            "계약",
+            "기간",
+            "2026년",
+            "4월",
+            "1일",
+            "2027년",
+            "3월",
+            "31일",
+            "김태영",
+            "제1조",
+            "목적"
+          ],
+          "token_count": 29,
           "top_terms": [
             {
               "term": "2026년",
+              "count": 2
+            },
+            {
+              "term": "3월",
+              "count": 2
+            },
+            {
+              "term": "서비스",
               "count": 1
             },
             {
-              "term": "하반기",
+              "term": "공급",
               "count": 1
             },
             {
-              "term": "공급망",
+              "term": "계약서",
               "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "서비스공급계약서_CONT-2026-1088A.pdf-02",
+          "source_type": "pdf_text",
+          "source_label": "서비스공급계약서_CONT-2026-1088A.pdf",
+          "page": 1,
+          "original_text": "본 계약은 주 한국제조산업 이하 수요자 과 주 넥스트솔루션 이하 공급자 사이에 공급자가 제공하는 IT 인프라 유지보수 및 클라우드 관리 서비스 이하 서비스 에 관한 권리와 의무를 명확히 하고, 상호 신뢰에 기반한 협력 관계를 정립하는 것을 목적으로 한다 제2조 서비스 범위 구분 서비스 내용 월 제공 횟수 비고",
+          "clean_text": "본 계약은 주 한국제조산업 이하 수요자 과 주 넥스트솔루션 이하 공급자 사이에 공급자가 제공하는 IT 인프라 유지보수 및 클라우드 관리 서비스 이하 서비스 에 관한 권리와 의무를 명확히 하고, 상호 신뢰에 기반한 협력 관계를 정립하는 것을 목적으로 한다 제2조 서비스 범위 구분 서비스 내용 월 제공 횟수 비고",
+          "tokens": [
+            "계약은",
+            "한국제조산업",
+            "이하",
+            "수요자",
+            "넥스트솔루션",
+            "이하",
+            "공급자",
+            "사이에",
+            "공급자가",
+            "제공하는",
+            "IT",
+            "인프라",
+            "유지보수",
+            "클라우드",
+            "관리",
+            "서비스",
+            "이하",
+            "서비스",
+            "관한",
+            "권리와",
+            "의무를",
+            "명확히",
+            "하고",
+            "상호",
+            "신뢰에",
+            "기반한",
+            "협력",
+            "관계를",
+            "정립하는",
+            "것을",
+            "목적으로",
+            "제2조",
+            "서비스",
+            "범위",
+            "구분",
+            "서비스",
+            "내용",
+            "제공",
+            "횟수",
+            "비고"
+          ],
+          "token_count": 40,
+          "top_terms": [
+            {
+              "term": "서비스",
+              "count": 4
+            },
+            {
+              "term": "이하",
+              "count": 3
+            },
+            {
+              "term": "계약은",
+              "count": 1
+            },
+            {
+              "term": "한국제조산업",
+              "count": 1
+            },
+            {
+              "term": "수요자",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "서비스공급계약서_CONT-2026-1088A.pdf-03",
+          "source_type": "pdf_text",
+          "source_label": "서비스공급계약서_CONT-2026-1088A.pdf",
+          "page": 1,
+          "original_text": "서버 유지보수 온프레미스 서버 점검 및 패치 관리 월 2회 긴급 출동 포함 클라우드 관리 AWS 인프라 모니터링 및 비용 최적화 상시 SLA 99.5% 보장 보안 점검 취약점 스캔 및 침해 사고 대응 월 1회 보고서 제출 헬프데스크 장애 접수 및 1차 기술 지원 평일 09-18시 티켓 시스템 운영",
+          "clean_text": "서버 유지보수 온프레미스 서버 점검 및 패치 관리 월 2회 긴급 출동 포함 클라우드 관리 AWS 인프라 모니터링 및 비용 최적화 상시 SLA 99.5% 보장 보안 점검 취약점 스캔 및 침해 사고 대응 월 1회 보고서 제출 헬프데스크 장애 접수 및 1차 기술 지원 평일 09-18시 티켓 시스템 운영",
+          "tokens": [
+            "서버",
+            "유지보수",
+            "온프레미스",
+            "서버",
+            "점검",
+            "패치",
+            "관리",
+            "2회",
+            "긴급",
+            "출동",
+            "포함",
+            "클라우드",
+            "관리",
+            "AWS",
+            "인프라",
+            "모니터링",
+            "비용",
+            "최적화",
+            "상시",
+            "SLA",
+            "보장",
+            "보안",
+            "점검",
+            "취약점",
+            "스캔",
+            "침해",
+            "사고",
+            "대응",
+            "1회",
+            "보고서",
+            "제출",
+            "헬프데스크",
+            "장애",
+            "접수",
+            "1차",
+            "기술",
+            "지원",
+            "평일",
+            "18시",
+            "티켓",
+            "시스템",
+            "운영"
+          ],
+          "token_count": 42,
+          "top_terms": [
+            {
+              "term": "서버",
+              "count": 2
+            },
+            {
+              "term": "점검",
+              "count": 2
+            },
+            {
+              "term": "관리",
+              "count": 2
             },
             {
               "term": "유지보수",
               "count": 1
             },
             {
-              "term": "계약",
+              "term": "온프레미스",
               "count": 1
             }
           ]
         },
         {
-          "chunk_id": "2026_하반기_공급계약서_draft_v2.pdf-01",
+          "chunk_id": "서비스공급계약서_CONT-2026-1088A.pdf-04",
           "source_type": "pdf_text",
-          "source_label": "2026_하반기_공급계약서_draft_v2.pdf",
+          "source_label": "서비스공급계약서_CONT-2026-1088A.pdf",
           "page": 1,
-          "original_text": "문서번호 CONT-2026-1088A. 본 계약은 갑과 을의 공급망 유지보수 및 운영지원 업무 범위를 정의한다 계약 일자는 2026-05-01이며 계약 금액은 500,000,000원으로 한다",
-          "clean_text": "문서번호 CONT-2026-1088A. 본 계약은 갑과 을의 공급망 유지보수 및 운영지원 업무 범위를 정의한다 계약 일자는 2026-05-01이며 계약 금액은 500,000,000원으로 한다",
+          "original_text": "제3조 계약 금액 및 지급 조건 ① 본 계약의 월 서비스 이용료는 금 사천오백만원 45,000,000, 부가세 별도 으로 한다 ② 수요자는 매월 말일을 기준으로 익월 10일 이내에 공급자가 발행한 세금계산서에 따라 지정 계좌 기업은행 123-456789-01-234, 예금주: 주 넥스트솔루션 로 이체하여야 한다",
+          "clean_text": "제3조 계약 금액 및 지급 조건 ① 본 계약의 월 서비스 이용료는 금 사천오백만원 45,000,000, 부가세 별도 으로 한다 ② 수요자는 매월 말일을 기준으로 익월 10일 이내에 공급자가 발행한 세금계산서에 따라 지정 계좌 기업은행 123-456789-01-234, 예금주: 주 넥스트솔루션 로 이체하여야 한다",
           "tokens": [
-            "문서번호",
-            "CONT",
-            "1088A",
-            "계약은",
-            "갑과",
-            "을의",
-            "공급망",
-            "유지보수",
-            "운영지원",
-            "업무",
-            "범위를",
-            "정의한다",
+            "제3조",
             "계약",
-            "일자는",
-            "01이며",
-            "계약",
-            "금액은",
-            "000원으로"
+            "금액",
+            "지급",
+            "조건",
+            "계약의",
+            "서비스",
+            "이용료는",
+            "사천오백만원",
+            "부가세",
+            "수요자는",
+            "매월",
+            "말일을",
+            "기준으로",
+            "익월",
+            "10일",
+            "이내에",
+            "공급자가",
+            "발행한",
+            "세금계산서에",
+            "따라",
+            "지정",
+            "계좌",
+            "기업은행",
+            "예금주",
+            "넥스트솔루션",
+            "이체하여야"
           ],
-          "token_count": 18,
+          "token_count": 27,
           "top_terms": [
             {
+              "term": "제3조",
+              "count": 1
+            },
+            {
               "term": "계약",
-              "count": 2
-            },
-            {
-              "term": "문서번호",
               "count": 1
             },
             {
-              "term": "CONT",
+              "term": "금액",
               "count": 1
             },
             {
-              "term": "1088A",
+              "term": "지급",
               "count": 1
             },
             {
-              "term": "계약은",
+              "term": "조건",
               "count": 1
             }
           ]
         },
         {
-          "chunk_id": "2026_하반기_공급계약서_draft_v2.pdf-01",
+          "chunk_id": "서비스공급계약서_CONT-2026-1088A.pdf-05",
           "source_type": "pdf_text",
-          "source_label": "2026_하반기_공급계약서_draft_v2.pdf",
-          "page": 2,
-          "original_text": "제12조 위약금. 계약 파기 시 귀책 사유가 있는 당사자는 상대방에게 계약 총액의 30%를 위약금으로 지급하여야 한다 제15조 손해배상. 계약 불이행으로 인한 손해배상 책임은 공급자에게 있다",
-          "clean_text": "제12조 위약금. 계약 파기 시 귀책 사유가 있는 당사자는 상대방에게 계약 총액의 30%를 위약금으로 지급하여야 한다 제15조 손해배상. 계약 불이행으로 인한 손해배상 책임은 공급자에게 있다",
+          "source_label": "서비스공급계약서_CONT-2026-1088A.pdf",
+          "page": 1,
+          "original_text": "③ 지급이 지연될 경우 연체일수에 따라 연 6%의 지연이자를 부과할 수 있다 제4조 위약금 ① 계약 파기 시 일방은 계약 금액의 30%를 위약금으로 해야 한다 ② 단, 천재지변, 전쟁, 폭동 등 불가항력적 사유에 의한 계약 해지의 경우에는 위약금을 부과하지 아니한다",
+          "clean_text": "③ 지급이 지연될 경우 연체일수에 따라 연 6%의 지연이자를 부과할 수 있다 제4조 위약금 ① 계약 파기 시 일방은 계약 금액의 30%를 위약금으로 해야 한다 ② 단, 천재지변, 전쟁, 폭동 등 불가항력적 사유에 의한 계약 해지의 경우에는 위약금을 부과하지 아니한다",
           "tokens": [
-            "제12조",
+            "지급이",
+            "지연될",
+            "경우",
+            "연체일수에",
+            "따라",
+            "지연이자를",
+            "부과할",
+            "있다",
+            "제4조",
             "위약금",
             "계약",
             "파기",
-            "귀책",
-            "사유가",
-            "당사자는",
-            "상대방에게",
+            "일방은",
             "계약",
-            "총액의",
+            "금액의",
             "위약금으로",
-            "지급하여야",
-            "제15조",
-            "손해배상",
+            "해야",
+            "천재지변",
+            "전쟁",
+            "폭동",
+            "불가항력적",
+            "사유에",
+            "의한",
             "계약",
-            "불이행으로",
-            "인한",
-            "손해배상",
-            "책임은",
-            "공급자에게",
-            "있다"
+            "해지의",
+            "경우에는",
+            "위약금을",
+            "부과하지",
+            "아니한다"
           ],
-          "token_count": 21,
+          "token_count": 29,
           "top_terms": [
             {
               "term": "계약",
               "count": 3
             },
             {
+              "term": "지급이",
+              "count": 1
+            },
+            {
+              "term": "지연될",
+              "count": 1
+            },
+            {
+              "term": "경우",
+              "count": 1
+            },
+            {
+              "term": "연체일수에",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "서비스공급계약서_CONT-2026-1088A.pdf-06",
+          "source_type": "pdf_text",
+          "source_label": "서비스공급계약서_CONT-2026-1088A.pdf",
+          "page": 1,
+          "original_text": "③ 공급자의 귀책사유로 SLA를 연속 3개월 이상 미충족할 경우 수요자는 위약금 없이 계약을 해지할 수 있다 제5조 손해배상 ① 계약 불이행으로 인한 모든 손해배상 책임은 공급자에 있다 ② 손해배상 청구는 손해 발생 사실을 인지한 날로부터 30일 이내에 서면으로 제출하여야 하며, 배상 금액은 해당",
+          "clean_text": "③ 공급자의 귀책사유로 SLA를 연속 3개월 이상 미충족할 경우 수요자는 위약금 없이 계약을 해지할 수 있다 제5조 손해배상 ① 계약 불이행으로 인한 모든 손해배상 책임은 공급자에 있다 ② 손해배상 청구는 손해 발생 사실을 인지한 날로부터 30일 이내에 서면으로 제출하여야 하며, 배상 금액은 해당",
+          "tokens": [
+            "공급자의",
+            "귀책사유로",
+            "SLA를",
+            "연속",
+            "3개월",
+            "이상",
+            "미충족할",
+            "경우",
+            "수요자는",
+            "위약금",
+            "없이",
+            "계약을",
+            "해지할",
+            "있다",
+            "제5조",
+            "손해배상",
+            "계약",
+            "불이행으로",
+            "인한",
+            "모든",
+            "손해배상",
+            "책임은",
+            "공급자에",
+            "있다",
+            "손해배상",
+            "청구는",
+            "손해",
+            "발생",
+            "사실을",
+            "인지한",
+            "날로부터",
+            "30일",
+            "이내에",
+            "서면으로",
+            "제출하여야",
+            "하며",
+            "배상",
+            "금액은"
+          ],
+          "token_count": 38,
+          "top_terms": [
+            {
               "term": "손해배상",
+              "count": 3
+            },
+            {
+              "term": "있다",
               "count": 2
             },
             {
-              "term": "제12조",
+              "term": "공급자의",
               "count": 1
             },
             {
-              "term": "위약금",
+              "term": "귀책사유로",
               "count": 1
             },
             {
-              "term": "파기",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "chunk_id": "2026_하반기_공급계약서_draft_v2.pdf-01",
-          "source_type": "pdf_text",
-          "source_label": "2026_하반기_공급계약서_draft_v2.pdf",
-          "page": 3,
-          "original_text": "서비스 수준 협약 및 보안점검 결과에 따라 차기 계약 갱신 여부를 결정한다 만료 30일 전 별도 통보가 없으면 계약은 동일 조건으로 1년 자동연장된다",
-          "clean_text": "서비스 수준 협약 및 보안점검 결과에 따라 차기 계약 갱신 여부를 결정한다 만료 30일 전 별도 통보가 없으면 계약은 동일 조건으로 1년 자동연장된다",
-          "tokens": [
-            "서비스",
-            "수준",
-            "협약",
-            "보안점검",
-            "결과에",
-            "따라",
-            "차기",
-            "계약",
-            "갱신",
-            "여부를",
-            "결정한다",
-            "만료",
-            "30일",
-            "통보가",
-            "없으면",
-            "계약은",
-            "동일",
-            "조건으로",
-            "1년",
-            "자동연장된다"
-          ],
-          "token_count": 20,
-          "top_terms": [
-            {
-              "term": "서비스",
-              "count": 1
-            },
-            {
-              "term": "수준",
-              "count": 1
-            },
-            {
-              "term": "협약",
-              "count": 1
-            },
-            {
-              "term": "보안점검",
-              "count": 1
-            },
-            {
-              "term": "결과에",
+              "term": "SLA를",
               "count": 1
             }
           ]
         }
       ],
-      "original_preview": "[긴급] 2026년 하반기 공급망 유지보수 계약 갱신 건\n안녕하세요. 2026년 하반기 공급망 유지보수 계약 갱신 건으로 계약서 초안 검토 요청드립니다. 이번 주 내 법무 검토 후 2026-04-30까지 회신 부탁드립니다. 담당자 legal@partner.com, 연락처 02-1234-5678 입니다.\n문서번호 CONT-2026-1088A. 본 계약은 갑과 을의 공급망 유지보수 및 운영지원 업무 범위를 정의한다. 계약 일자는 2026-05-01이며 계약 금액은 500,000,000원으로 한다.\n제12조 위약금. 계약 파기 시 귀책 사유가 있는 당사자는 상대방에게 계약 총액의 30%를 위약금으로 지급하여야 한다. 제15조 손해배상. 계약 불이행으로 인한 손해배상 책임은 공급자에게 있다.\n서비스 수준 협약 및 보안점검 결과에 따라 차기 계약 갱신 여부를 결정한다. 만료 30일 전 별도 통보가 없으면 계약은 동일 조건으로 1년 자동연장된다."
+      "original_preview": "[계약검토] 서비스 공급 계약서 초안 검토 요청\n안녕하세요,\n서비스 공급 계약서 초안 검토 요청드립니다.\n계약 금액, 보안점검 조항, SLA 조건, 계약 갱신 조건을 중심으로 확인 부탁드립니다.\n\n고객사와 협의 전 내부 법무 검토가 필요하며, 검토 의견은 금주 내 회신 부탁드립니다.\n서비스 공급 계약서\n SERVICE SUPPLY AGREEMENT\n문서 번호\nCONT-2026-1088A\n계약일\n2026년 3월 15일\n공급자\n(주)넥스트솔루션\n수요자\n(주)한국제조산업\n계약 기간\n2026년 4월 1일 ~ 2027년 3월 31일\n담당자\n김태영 / 02-1234-5678\n제1조 (목적)\n본 계약은 (주)한국제조산업(이하 '수요자')과 (주)넥스트솔루션(이하 '공급자') 사이에 공급자가 제공하는 IT\n인프라 유지보수 및 클라우드 관리 서비스(이하 '서비스')에 관한 권리와 의무를 명확히 하고, 상호 신뢰에 기반한\n협력 관계를 정립하는 것을 목적으로 한다.\n제2조 (서비스 범위)\n구분\n서비스 내용\n월 제공 횟수\n비고\n서버 유지보수\n온프레미스 서버 점검 및 패치 관리\n월 2회\n긴급 출동 포함\n클라우드 관리\nAWS 인프라 모니터링 및 비용 최적화\n상시\nSLA 99.5% 보장\n보안 점검\n취약점 스캔 및 침해 사고 대응\n월 1회\n보고서 제출\n헬프데스크\n장애 접수 및 1차 기술 지원\n평일 09-18시\n티켓 시스템 운영\n제3조 (계약 금액 및 지급 조건)"
     },
     {
-      "mail_id": "mail-002",
-      "subject": "A기관 AI 상담시스템 RFP 송부",
-      "sender": "proc@agency-a.go.kr",
-      "received_at": "2026-04-28 10:40",
-      "attachment_name": "A기관_AI상담시스템_RFP.pdf",
+      "mail_id": "mail-003",
+      "subject": "제안서 수정본 공유 및 추가 요청사항 전달",
+      "sender": "proposal@nextsolution.co.kr",
+      "received_at": "2026-04-29 11:10",
+      "attachment_name": "231226_공통_표준계약서_최종.pdf",
+      "attachment_source_path": "data/sample_pdfs/standard_contract_231226_final.pdf",
+      "extraction_method": "pypdf",
       "page_count": 4,
-      "document_type": "RFP",
-      "business_category": "수주기회",
-      "deadline": "2026-05-02",
-      "deadline_label": "D-4",
+      "document_type": "제안서",
+      "business_category": "계약리스크",
+      "deadline": null,
+      "deadline_label": "없음",
       "detection_source": "메일+PDF",
-      "priority_score": 82,
-      "risk_level": "HIGH",
-      "recommended_action": "제안 검토 권장",
-      "insight_summary": "수주기회 후보입니다. 주요 근거는 RFP, 개인정보, 마감이며, 마감은 D-4입니다. 추천 액션은 제안 검토 권장입니다.",
+      "priority_score": 70,
+      "risk_level": "MEDIUM",
+      "recommended_action": "법무 검토 권장",
+      "insight_summary": "계약리스크 후보입니다. 주요 근거는 수정본, 회신, 빠른이며, 마감 정보는 없습니다. 추천 액션은 법무 검토 권장입니다.",
       "top_keywords": [
         {
-          "term": "AI",
-          "count": 3
+          "term": "또는",
+          "count": 17
         },
         {
-          "term": "상담시스템",
-          "count": 3
+          "term": "수탁자는",
+          "count": 14
         },
         {
-          "term": "RFP",
-          "count": 3
+          "term": "위탁자는",
+          "count": 12
         },
         {
-          "term": "A기관",
-          "count": 2
+          "term": "위탁자와",
+          "count": 11
         },
         {
-          "term": "구축",
-          "count": 2
+          "term": "경우",
+          "count": 11
         },
         {
-          "term": "제안요청서",
-          "count": 2
+          "term": "계약",
+          "count": 10
         }
       ],
-      "business_info": [
-        {
-          "label": "마감일",
-          "value": "2026-05-02",
-          "source": "Regex 날짜 추출"
-        },
-        {
-          "label": "문서번호",
-          "value": "RFP-2026-0502",
-          "source": "Regex 문서번호 추출"
-        }
-      ],
+      "business_info": [],
       "evidence": [
         {
-          "keyword": "RFP",
+          "keyword": "수정본",
           "category": "수주기회",
           "severity": "LOW",
-          "weight": 10,
+          "weight": 5,
           "action": "제안 검토 권장",
           "source_type": "mail_subject",
           "source_label": "메일 제목",
           "location": "메일 제목",
-          "context": "A기관 AI 상담시스템 RFP 송부"
+          "context": "제안서 수정본 공유 및 추가 요청사항 전달"
+        },
+        {
+          "keyword": "회신",
+          "category": "일정리스크",
+          "severity": "LOW",
+          "weight": 5,
+          "action": "우선 회신 필요",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "안녕하세요, 이전 회신 주신 내용 반영하여 제안서 수정본 공유드립니다 첨부파일 확인 부탁드립니다 추가로 외부 고객 요청사항이 반영되어 일부 변경이 있으며 검토 후 수정 필요 여부 회신 부탁드립니다 빠른 피드백 요청드립니다"
+        },
+        {
+          "keyword": "빠른",
+          "category": "일정리스크",
+          "severity": "LOW",
+          "weight": 5,
+          "action": "우선 회신 필요",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "안녕하세요, 이전 회신 주신 내용 반영하여 제안서 수정본 공유드립니다 첨부파일 확인 부탁드립니다 추가로 외부 고객 요청사항이 반영되어 일부 변경이 있으며 검토 후 수정 필요 여부 회신 부탁드립니다 빠른 피드백 요청드립니다"
+        },
+        {
+          "keyword": "수정본",
+          "category": "수주기회",
+          "severity": "LOW",
+          "weight": 5,
+          "action": "제안 검토 권장",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "안녕하세요, 이전 회신 주신 내용 반영하여 제안서 수정본 공유드립니다 첨부파일 확인 부탁드립니다 추가로 외부 고객 요청사항이 반영되어 일부 변경이 있으며 검토 후 수정 필요 여부 회신 부탁드립니다 빠른 피드백 요청드립니다"
+        },
+        {
+          "keyword": "피드백",
+          "category": "수주기회",
+          "severity": "LOW",
+          "weight": 5,
+          "action": "제안 검토 권장",
+          "source_type": "mail_body",
+          "source_label": "메일 본문",
+          "location": "메일 본문",
+          "context": "안녕하세요, 이전 회신 주신 내용 반영하여 제안서 수정본 공유드립니다 첨부파일 확인 부탁드립니다 추가로 외부 고객 요청사항이 반영되어 일부 변경이 있으며 검토 후 수정 필요 여부 회신 부탁드립니다 빠른 피드백 요청드립니다"
+        },
+        {
+          "keyword": "해지",
+          "category": "계약리스크",
+          "severity": "MEDIUM",
+          "weight": 10,
+          "action": "법무 검토 권장",
+          "source_type": "pdf_text",
+          "source_label": "231226_공통_표준계약서_최종.pdf",
+          "location": "PDF 2p",
+          "context": "제8조 불공정거래 행위 금지 등 ① 위탁자가 우월한 경제적 지위를 활용하여 본 계약에서 정한 업무 이외의 일이나 계약 이행과 직접 관련이 없는 사항을 수탁자에게 요청할 경우, 수탁자는 해당 요구를 거절 또는 제11조에 따라 본 계약을 해지하거나, 위탁자와 협의하여 제6조에 따른 계약 변경의 절차를 거칠 수 있다"
+        },
+        {
+          "keyword": "장애",
+          "category": "운영리스크",
+          "severity": "MEDIUM",
+          "weight": 10,
+          "action": "운영팀 확인 필요",
+          "source_type": "pdf_text",
+          "source_label": "231226_공통_표준계약서_최종.pdf",
+          "location": "PDF 2p",
+          "context": "② 위탁자는 수탁자의 국적, 성별, 종교, 장애 등을 이유로 하여 합리적인 사유 없이 업무수행 환경이나 조건을 차별하거나 그 밖의 불리한 조치를 하지 않는다"
         },
         {
           "keyword": "개인정보",
@@ -493,479 +2094,18 @@
           "severity": "MEDIUM",
           "weight": 15,
           "action": "보안 담당 검토 권장",
-          "source_type": "mail_body",
-          "source_label": "메일 본문",
-          "location": "메일 본문",
-          "context": "A기관 AI 상담시스템 구축 제안요청서 RFP 를 송부드립니다 제안서 제출 마감은 2026-05-02 18:00입니다 보안 요구사항과 개인정보 처리방침을 반드시 확인해 주세요"
-        },
-        {
-          "keyword": "마감",
-          "category": "일정리스크",
-          "severity": "MEDIUM",
-          "weight": 10,
-          "action": "우선 회신 필요",
-          "source_type": "mail_body",
-          "source_label": "메일 본문",
-          "location": "메일 본문",
-          "context": "A기관 AI 상담시스템 구축 제안요청서 RFP 를 송부드립니다 제안서 제출 마감은 2026-05-02 18:00입니다 보안 요구사항과 개인정보 처리방침을 반드시 확인해 주세요"
-        },
-        {
-          "keyword": "RFP",
-          "category": "수주기회",
-          "severity": "LOW",
-          "weight": 10,
-          "action": "제안 검토 권장",
-          "source_type": "mail_body",
-          "source_label": "메일 본문",
-          "location": "메일 본문",
-          "context": "A기관 AI 상담시스템 구축 제안요청서 RFP 를 송부드립니다 제안서 제출 마감은 2026-05-02 18:00입니다 보안 요구사항과 개인정보 처리방침을 반드시 확인해 주세요"
-        },
-        {
-          "keyword": "제안요청서",
-          "category": "수주기회",
-          "severity": "LOW",
-          "weight": 10,
-          "action": "제안 검토 권장",
-          "source_type": "mail_body",
-          "source_label": "메일 본문",
-          "location": "메일 본문",
-          "context": "A기관 AI 상담시스템 구축 제안요청서 RFP 를 송부드립니다 제안서 제출 마감은 2026-05-02 18:00입니다 보안 요구사항과 개인정보 처리방침을 반드시 확인해 주세요"
-        },
-        {
-          "keyword": "제안요청",
-          "category": "수주기회",
-          "severity": "LOW",
-          "weight": 10,
-          "action": "제안 검토 권장",
-          "source_type": "mail_body",
-          "source_label": "메일 본문",
-          "location": "메일 본문",
-          "context": "A기관 AI 상담시스템 구축 제안요청서 RFP 를 송부드립니다 제안서 제출 마감은 2026-05-02 18:00입니다 보안 요구사항과 개인정보 처리방침을 반드시 확인해 주세요"
-        },
-        {
-          "keyword": "RFP",
-          "category": "수주기회",
-          "severity": "LOW",
-          "weight": 10,
-          "action": "제안 검토 권장",
           "source_type": "pdf_text",
-          "source_label": "A기관_AI상담시스템_RFP.pdf",
-          "location": "PDF 1p",
-          "context": "제안요청서 RFP-2026-0502. A기관은 AI 상담시스템 구축을 위한 제안서를 요청한다 주요 범위는 상담 챗봇, 관리자 화면, 상담 이력 검색, 운영 리포트이다"
-        },
-        {
-          "keyword": "제안요청서",
-          "category": "수주기회",
-          "severity": "LOW",
-          "weight": 10,
-          "action": "제안 검토 권장",
-          "source_type": "pdf_text",
-          "source_label": "A기관_AI상담시스템_RFP.pdf",
-          "location": "PDF 1p",
-          "context": "제안요청서 RFP-2026-0502. A기관은 AI 상담시스템 구축을 위한 제안서를 요청한다 주요 범위는 상담 챗봇, 관리자 화면, 상담 이력 검색, 운영 리포트이다"
-        }
-      ],
-      "preprocess_summary": {
-        "raw_length": 354,
-        "clean_length": 354,
-        "chunk_count": 5,
-        "token_count": 69,
-        "unique_token_count": 58,
-        "stopword_removed": true
-      },
-      "chunks": [
-        {
-          "chunk_id": "메일 제목-01",
-          "source_type": "mail_subject",
-          "source_label": "메일 제목",
-          "page": null,
-          "original_text": "A기관 AI 상담시스템 RFP 송부",
-          "clean_text": "A기관 AI 상담시스템 RFP 송부",
-          "tokens": [
-            "A기관",
-            "AI",
-            "상담시스템",
-            "RFP",
-            "송부"
-          ],
-          "token_count": 5,
-          "top_terms": [
-            {
-              "term": "A기관",
-              "count": 1
-            },
-            {
-              "term": "AI",
-              "count": 1
-            },
-            {
-              "term": "상담시스템",
-              "count": 1
-            },
-            {
-              "term": "RFP",
-              "count": 1
-            },
-            {
-              "term": "송부",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "chunk_id": "메일 본문-01",
-          "source_type": "mail_body",
-          "source_label": "메일 본문",
-          "page": null,
-          "original_text": "A기관 AI 상담시스템 구축 제안요청서 RFP 를 송부드립니다 제안서 제출 마감은 2026-05-02 18:00입니다 보안 요구사항과 개인정보 처리방침을 반드시 확인해 주세요",
-          "clean_text": "A기관 AI 상담시스템 구축 제안요청서 RFP 를 송부드립니다 제안서 제출 마감은 2026-05-02 18:00입니다 보안 요구사항과 개인정보 처리방침을 반드시 확인해 주세요",
-          "tokens": [
-            "A기관",
-            "AI",
-            "상담시스템",
-            "구축",
-            "제안요청서",
-            "RFP",
-            "송부드립니다",
-            "제안서",
-            "제출",
-            "마감은",
-            "00입니다",
-            "보안",
-            "요구사항과",
-            "개인정보",
-            "처리방침을",
-            "반드시"
-          ],
-          "token_count": 16,
-          "top_terms": [
-            {
-              "term": "A기관",
-              "count": 1
-            },
-            {
-              "term": "AI",
-              "count": 1
-            },
-            {
-              "term": "상담시스템",
-              "count": 1
-            },
-            {
-              "term": "구축",
-              "count": 1
-            },
-            {
-              "term": "제안요청서",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "chunk_id": "A기관_AI상담시스템_RFP.pdf-01",
-          "source_type": "pdf_text",
-          "source_label": "A기관_AI상담시스템_RFP.pdf",
-          "page": 1,
-          "original_text": "제안요청서 RFP-2026-0502. A기관은 AI 상담시스템 구축을 위한 제안서를 요청한다 주요 범위는 상담 챗봇, 관리자 화면, 상담 이력 검색, 운영 리포트이다",
-          "clean_text": "제안요청서 RFP-2026-0502. A기관은 AI 상담시스템 구축을 위한 제안서를 요청한다 주요 범위는 상담 챗봇, 관리자 화면, 상담 이력 검색, 운영 리포트이다",
-          "tokens": [
-            "제안요청서",
-            "RFP",
-            "A기관은",
-            "AI",
-            "상담시스템",
-            "구축을",
-            "위한",
-            "제안서를",
-            "요청한다",
-            "주요",
-            "범위는",
-            "상담",
-            "챗봇",
-            "관리자",
-            "화면",
-            "상담",
-            "이력",
-            "검색",
-            "운영",
-            "리포트이다"
-          ],
-          "token_count": 20,
-          "top_terms": [
-            {
-              "term": "상담",
-              "count": 2
-            },
-            {
-              "term": "제안요청서",
-              "count": 1
-            },
-            {
-              "term": "RFP",
-              "count": 1
-            },
-            {
-              "term": "A기관은",
-              "count": 1
-            },
-            {
-              "term": "AI",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "chunk_id": "A기관_AI상담시스템_RFP.pdf-01",
-          "source_type": "pdf_text",
-          "source_label": "A기관_AI상담시스템_RFP.pdf",
-          "page": 2,
-          "original_text": "제출기한은 2026-05-02이며 제안서에는 구축 일정, 투입 인력, 사업 수행 방안, 보안 대책을 포함해야 한다",
-          "clean_text": "제출기한은 2026-05-02이며 제안서에는 구축 일정, 투입 인력, 사업 수행 방안, 보안 대책을 포함해야 한다",
-          "tokens": [
-            "제출기한은",
-            "02이며",
-            "제안서에는",
-            "구축",
-            "일정",
-            "투입",
-            "인력",
-            "사업",
-            "수행",
-            "방안",
-            "보안",
-            "대책을",
-            "포함해야"
-          ],
-          "token_count": 13,
-          "top_terms": [
-            {
-              "term": "제출기한은",
-              "count": 1
-            },
-            {
-              "term": "02이며",
-              "count": 1
-            },
-            {
-              "term": "제안서에는",
-              "count": 1
-            },
-            {
-              "term": "구축",
-              "count": 1
-            },
-            {
-              "term": "일정",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "chunk_id": "A기관_AI상담시스템_RFP.pdf-01",
-          "source_type": "pdf_text",
-          "source_label": "A기관_AI상담시스템_RFP.pdf",
-          "page": 3,
-          "original_text": "평가기준은 기술성 60점, 가격 30점, 사업관리 10점이다 개인정보는 암호화 저장해야 하며 접근권한 관리 방안을 제시해야 한다",
-          "clean_text": "평가기준은 기술성 60점, 가격 30점, 사업관리 10점이다 개인정보는 암호화 저장해야 하며 접근권한 관리 방안을 제시해야 한다",
-          "tokens": [
-            "평가기준은",
-            "기술성",
-            "60점",
-            "가격",
-            "30점",
-            "사업관리",
-            "10점이다",
-            "개인정보는",
-            "암호화",
-            "저장해야",
-            "하며",
-            "접근권한",
-            "관리",
-            "방안을",
-            "제시해야"
-          ],
-          "token_count": 15,
-          "top_terms": [
-            {
-              "term": "평가기준은",
-              "count": 1
-            },
-            {
-              "term": "기술성",
-              "count": 1
-            },
-            {
-              "term": "60점",
-              "count": 1
-            },
-            {
-              "term": "가격",
-              "count": 1
-            },
-            {
-              "term": "30점",
-              "count": 1
-            }
-          ]
-        }
-      ],
-      "original_preview": "A기관 AI 상담시스템 RFP 송부\nA기관 AI 상담시스템 구축 제안요청서(RFP)를 송부드립니다. 제안서 제출 마감은 2026-05-02 18:00입니다. 보안 요구사항과 개인정보 처리방침을 반드시 확인해 주세요.\n제안요청서 RFP-2026-0502. A기관은 AI 상담시스템 구축을 위한 제안서를 요청한다. 주요 범위는 상담 챗봇, 관리자 화면, 상담 이력 검색, 운영 리포트이다.\n제출기한은 2026-05-02이며 제안서에는 구축 일정, 투입 인력, 사업 수행 방안, 보안 대책을 포함해야 한다.\n평가기준은 기술성 60점, 가격 30점, 사업관리 10점이다. 개인정보는 암호화 저장해야 하며 접근권한 관리 방안을 제시해야 한다."
-    },
-    {
-      "mail_id": "mail-003",
-      "subject": "C제조 클라우드 전환 견적 요청",
-      "sender": "it@cmfg.com",
-      "received_at": "2026-04-28 13:25",
-      "attachment_name": "C제조_클라우드_전환_견적요청.pdf",
-      "page_count": 2,
-      "document_type": "견적서",
-      "business_category": "매출기회",
-      "deadline": "2026-05-08",
-      "deadline_label": "D-10",
-      "detection_source": "메일+PDF",
-      "priority_score": 68,
-      "risk_level": "MEDIUM",
-      "recommended_action": "견적 확인 필요",
-      "insight_summary": "매출기회 후보입니다. 주요 근거는 견적, 회신, 견적요청이며, 마감은 D-10입니다. 추천 액션은 견적 확인 필요입니다.",
-      "top_keywords": [
-        {
-          "term": "클라우드",
-          "count": 3
-        },
-        {
-          "term": "전환",
-          "count": 3
-        },
-        {
-          "term": "견적",
-          "count": 3
-        },
-        {
-          "term": "000원",
-          "count": 2
-        },
-        {
-          "term": "금액은",
-          "count": 2
-        },
-        {
-          "term": "C제조",
-          "count": 1
-        }
-      ],
-      "business_info": [
-        {
-          "label": "마감일",
-          "value": "2026-05-08",
-          "source": "Regex 날짜 추출"
-        },
-        {
-          "label": "금액",
-          "value": "120,000,000원",
-          "source": "Regex 금액 추출"
-        },
-        {
-          "label": "문서번호",
-          "value": "QUOTE-2026-0442",
-          "source": "Regex 문서번호 추출"
-        }
-      ],
-      "evidence": [
-        {
-          "keyword": "견적",
-          "category": "매출기회",
-          "severity": "LOW",
-          "weight": 8,
-          "action": "견적 확인 필요",
-          "source_type": "mail_subject",
-          "source_label": "메일 제목",
-          "location": "메일 제목",
-          "context": "C제조 클라우드 전환 견적 요청"
-        },
-        {
-          "keyword": "회신",
-          "category": "일정리스크",
-          "severity": "LOW",
-          "weight": 5,
-          "action": "우선 회신 필요",
-          "source_type": "mail_body",
-          "source_label": "메일 본문",
-          "location": "메일 본문",
-          "context": "클라우드 전환 PoC 관련 견적 요청드립니다 2026-05-08까지 1차 견적과 공급 범위를 회신 부탁드립니다 예상 예산은 120,000,000원 수준이며 세부 금액은 협의 가능합니다"
-        },
-        {
-          "keyword": "견적",
-          "category": "매출기회",
-          "severity": "LOW",
-          "weight": 8,
-          "action": "견적 확인 필요",
-          "source_type": "mail_body",
-          "source_label": "메일 본문",
-          "location": "메일 본문",
-          "context": "클라우드 전환 PoC 관련 견적 요청드립니다 2026-05-08까지 1차 견적과 공급 범위를 회신 부탁드립니다 예상 예산은 120,000,000원 수준이며 세부 금액은 협의 가능합니다"
-        },
-        {
-          "keyword": "견적요청",
-          "category": "매출기회",
-          "severity": "LOW",
-          "weight": 10,
-          "action": "견적 확인 필요",
-          "source_type": "pdf_text",
-          "source_label": "C제조_클라우드_전환_견적요청.pdf",
-          "location": "PDF 1p",
-          "context": "견적요청서 QUOTE-2026-0442. 클라우드 전환 대상은 사내 그룹웨어와 업무 포털이며 공급가, 부가세, 유지보수 비용을 분리하여 제출한다"
-        },
-        {
-          "keyword": "견적",
-          "category": "매출기회",
-          "severity": "LOW",
-          "weight": 8,
-          "action": "견적 확인 필요",
-          "source_type": "pdf_text",
-          "source_label": "C제조_클라우드_전환_견적요청.pdf",
-          "location": "PDF 1p",
-          "context": "견적요청서 QUOTE-2026-0442. 클라우드 전환 대상은 사내 그룹웨어와 업무 포털이며 공급가, 부가세, 유지보수 비용을 분리하여 제출한다"
-        },
-        {
-          "keyword": "공급가",
-          "category": "재무리스크",
-          "severity": "LOW",
-          "weight": 5,
-          "action": "견적 확인 필요",
-          "source_type": "pdf_text",
-          "source_label": "C제조_클라우드_전환_견적요청.pdf",
-          "location": "PDF 1p",
-          "context": "견적요청서 QUOTE-2026-0442. 클라우드 전환 대상은 사내 그룹웨어와 업무 포털이며 공급가, 부가세, 유지보수 비용을 분리하여 제출한다"
-        },
-        {
-          "keyword": "부가세",
-          "category": "재무리스크",
-          "severity": "LOW",
-          "weight": 5,
-          "action": "견적 확인 필요",
-          "source_type": "pdf_text",
-          "source_label": "C제조_클라우드_전환_견적요청.pdf",
-          "location": "PDF 1p",
-          "context": "견적요청서 QUOTE-2026-0442. 클라우드 전환 대상은 사내 그룹웨어와 업무 포털이며 공급가, 부가세, 유지보수 비용을 분리하여 제출한다"
-        },
-        {
-          "keyword": "견적",
-          "category": "매출기회",
-          "severity": "LOW",
-          "weight": 8,
-          "action": "견적 확인 필요",
-          "source_type": "pdf_text",
-          "source_label": "C제조_클라우드_전환_견적요청.pdf",
+          "source_label": "231226_공통_표준계약서_최종.pdf",
           "location": "PDF 2p",
-          "context": "납기 일정은 2026-05-20 이전 착수를 목표로 한다 견적 금액은 120,000,000원 이내로 제안하며 검토필요 항목은 네트워크 비용과 보안 설정 비용이다"
+          "context": "제10조 정보이용 및 정보제공 ① 위탁자는 수탁자의 개인정보 등을 정보주체 본인의 동의 없이 제3자에게 제공, 누설하거나 본 계약 목적 이외의 용도로 사용하여서는 안 된다"
         }
       ],
       "preprocess_summary": {
-        "raw_length": 297,
-        "clean_length": 297,
-        "chunk_count": 4,
-        "token_count": 55,
-        "unique_token_count": 47,
+        "raw_length": 4089,
+        "clean_length": 3768,
+        "chunk_count": 30,
+        "token_count": 788,
+        "unique_token_count": 504,
         "stopword_removed": true
       },
       "chunks": [
@@ -974,35 +2114,36 @@
           "source_type": "mail_subject",
           "source_label": "메일 제목",
           "page": null,
-          "original_text": "C제조 클라우드 전환 견적 요청",
-          "clean_text": "C제조 클라우드 전환 견적 요청",
+          "original_text": "제안서 수정본 공유 및 추가 요청사항 전달",
+          "clean_text": "제안서 수정본 공유 및 추가 요청사항 전달",
           "tokens": [
-            "C제조",
-            "클라우드",
-            "전환",
-            "견적",
-            "요청"
+            "제안서",
+            "수정본",
+            "공유",
+            "추가",
+            "요청사항",
+            "전달"
           ],
-          "token_count": 5,
+          "token_count": 6,
           "top_terms": [
             {
-              "term": "C제조",
+              "term": "제안서",
               "count": 1
             },
             {
-              "term": "클라우드",
+              "term": "수정본",
               "count": 1
             },
             {
-              "term": "전환",
+              "term": "공유",
               "count": 1
             },
             {
-              "term": "견적",
+              "term": "추가",
               "count": 1
             },
             {
-              "term": "요청",
+              "term": "요청사항",
               "count": 1
             }
           ]
@@ -1012,460 +2153,430 @@
           "source_type": "mail_body",
           "source_label": "메일 본문",
           "page": null,
-          "original_text": "클라우드 전환 PoC 관련 견적 요청드립니다 2026-05-08까지 1차 견적과 공급 범위를 회신 부탁드립니다 예상 예산은 120,000,000원 수준이며 세부 금액은 협의 가능합니다",
-          "clean_text": "클라우드 전환 PoC 관련 견적 요청드립니다 2026-05-08까지 1차 견적과 공급 범위를 회신 부탁드립니다 예상 예산은 120,000,000원 수준이며 세부 금액은 협의 가능합니다",
+          "original_text": "안녕하세요, 이전 회신 주신 내용 반영하여 제안서 수정본 공유드립니다 첨부파일 확인 부탁드립니다 추가로 외부 고객 요청사항이 반영되어 일부 변경이 있으며 검토 후 수정 필요 여부 회신 부탁드립니다 빠른 피드백 요청드립니다",
+          "clean_text": "안녕하세요, 이전 회신 주신 내용 반영하여 제안서 수정본 공유드립니다 첨부파일 확인 부탁드립니다 추가로 외부 고객 요청사항이 반영되어 일부 변경이 있으며 검토 후 수정 필요 여부 회신 부탁드립니다 빠른 피드백 요청드립니다",
           "tokens": [
-            "클라우드",
-            "전환",
-            "POC",
-            "견적",
-            "08까지",
-            "1차",
-            "견적과",
-            "공급",
-            "범위를",
-            "회신",
-            "예상",
-            "예산은",
-            "000원",
-            "수준이며",
-            "세부",
-            "금액은",
-            "협의",
-            "가능합니다"
-          ],
-          "token_count": 18,
-          "top_terms": [
-            {
-              "term": "클라우드",
-              "count": 1
-            },
-            {
-              "term": "전환",
-              "count": 1
-            },
-            {
-              "term": "POC",
-              "count": 1
-            },
-            {
-              "term": "견적",
-              "count": 1
-            },
-            {
-              "term": "08까지",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "chunk_id": "C제조_클라우드_전환_견적요청.pdf-01",
-          "source_type": "pdf_text",
-          "source_label": "C제조_클라우드_전환_견적요청.pdf",
-          "page": 1,
-          "original_text": "견적요청서 QUOTE-2026-0442. 클라우드 전환 대상은 사내 그룹웨어와 업무 포털이며 공급가, 부가세, 유지보수 비용을 분리하여 제출한다",
-          "clean_text": "견적요청서 QUOTE-2026-0442. 클라우드 전환 대상은 사내 그룹웨어와 업무 포털이며 공급가, 부가세, 유지보수 비용을 분리하여 제출한다",
-          "tokens": [
-            "견적요청서",
-            "QUOTE",
-            "클라우드",
-            "전환",
-            "대상은",
-            "사내",
-            "그룹웨어와",
-            "업무",
-            "포털이며",
-            "공급가",
-            "부가세",
-            "유지보수",
-            "비용을",
-            "분리하여",
-            "제출한다"
-          ],
-          "token_count": 15,
-          "top_terms": [
-            {
-              "term": "견적요청서",
-              "count": 1
-            },
-            {
-              "term": "QUOTE",
-              "count": 1
-            },
-            {
-              "term": "클라우드",
-              "count": 1
-            },
-            {
-              "term": "전환",
-              "count": 1
-            },
-            {
-              "term": "대상은",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "chunk_id": "C제조_클라우드_전환_견적요청.pdf-01",
-          "source_type": "pdf_text",
-          "source_label": "C제조_클라우드_전환_견적요청.pdf",
-          "page": 2,
-          "original_text": "납기 일정은 2026-05-20 이전 착수를 목표로 한다 견적 금액은 120,000,000원 이내로 제안하며 검토필요 항목은 네트워크 비용과 보안 설정 비용이다",
-          "clean_text": "납기 일정은 2026-05-20 이전 착수를 목표로 한다 견적 금액은 120,000,000원 이내로 제안하며 검토필요 항목은 네트워크 비용과 보안 설정 비용이다",
-          "tokens": [
-            "납기",
-            "일정은",
             "이전",
-            "착수를",
-            "목표로",
-            "견적",
-            "금액은",
-            "000원",
-            "이내로",
-            "제안하며",
-            "검토필요",
-            "항목은",
-            "네트워크",
-            "비용과",
-            "보안",
-            "설정",
-            "비용이다"
+            "회신",
+            "주신",
+            "내용",
+            "반영하여",
+            "제안서",
+            "수정본",
+            "공유드립니다",
+            "첨부파일",
+            "추가로",
+            "외부",
+            "고객",
+            "요청사항이",
+            "반영되어",
+            "일부",
+            "변경이",
+            "있으며",
+            "수정",
+            "필요",
+            "여부",
+            "회신",
+            "빠른",
+            "피드백"
           ],
-          "token_count": 17,
+          "token_count": 23,
           "top_terms": [
             {
-              "term": "납기",
-              "count": 1
-            },
-            {
-              "term": "일정은",
-              "count": 1
+              "term": "회신",
+              "count": 2
             },
             {
               "term": "이전",
               "count": 1
             },
             {
-              "term": "착수를",
+              "term": "주신",
               "count": 1
             },
             {
-              "term": "목표로",
-              "count": 1
-            }
-          ]
-        }
-      ],
-      "original_preview": "C제조 클라우드 전환 견적 요청\n클라우드 전환 PoC 관련 견적 요청드립니다. 2026-05-08까지 1차 견적과 공급 범위를 회신 부탁드립니다. 예상 예산은 120,000,000원 수준이며 세부 금액은 협의 가능합니다.\n견적요청서 QUOTE-2026-0442. 클라우드 전환 대상은 사내 그룹웨어와 업무 포털이며 공급가, 부가세, 유지보수 비용을 분리하여 제출한다.\n납기 일정은 2026-05-20 이전 착수를 목표로 한다. 견적 금액은 120,000,000원 이내로 제안하며 검토필요 항목은 네트워크 비용과 보안 설정 비용이다."
-    },
-    {
-      "mail_id": "mail-004",
-      "subject": "E사 PoC 킥오프 회의자료 공유",
-      "sender": "pm@client.com",
-      "received_at": "2026-04-28 15:10",
-      "attachment_name": "E사_PoC_킥오프_회의자료.pdf",
-      "page_count": 2,
-      "document_type": "회의자료",
-      "business_category": "일반업무",
-      "deadline": null,
-      "deadline_label": "없음",
-      "detection_source": "메일+PDF",
-      "priority_score": 35,
-      "risk_level": "LOW",
-      "recommended_action": "담당자 확인 필요",
-      "insight_summary": "일반업무 후보입니다. 주요 근거는 회의, 마감, 참석자이며, 마감 정보는 없습니다. 추천 액션은 담당자 확인 필요입니다.",
-      "top_keywords": [
-        {
-          "term": "POC",
-          "count": 3
-        },
-        {
-          "term": "회의자료",
-          "count": 3
-        },
-        {
-          "term": "킥오프",
-          "count": 2
-        },
-        {
-          "term": "금일",
-          "count": 2
-        },
-        {
-          "term": "확인이다",
-          "count": 2
-        },
-        {
-          "term": "E사",
-          "count": 1
-        }
-      ],
-      "business_info": [],
-      "evidence": [
-        {
-          "keyword": "회의",
-          "category": "일반업무",
-          "severity": "LOW",
-          "weight": 3,
-          "action": "담당자 확인 필요",
-          "source_type": "mail_subject",
-          "source_label": "메일 제목",
-          "location": "메일 제목",
-          "context": "E사 PoC 킥오프 회의자료 공유"
-        },
-        {
-          "keyword": "마감",
-          "category": "일정리스크",
-          "severity": "MEDIUM",
-          "weight": 10,
-          "action": "우선 회신 필요",
-          "source_type": "mail_body",
-          "source_label": "메일 본문",
-          "location": "메일 본문",
-          "context": "금일 PoC 킥오프 회의자료 공유드립니다 참석자와 논의사항을 확인해 주세요 별도 마감일은 없습니다"
-        },
-        {
-          "keyword": "회의",
-          "category": "일반업무",
-          "severity": "LOW",
-          "weight": 3,
-          "action": "담당자 확인 필요",
-          "source_type": "mail_body",
-          "source_label": "메일 본문",
-          "location": "메일 본문",
-          "context": "금일 PoC 킥오프 회의자료 공유드립니다 참석자와 논의사항을 확인해 주세요 별도 마감일은 없습니다"
-        },
-        {
-          "keyword": "참석자",
-          "category": "일반업무",
-          "severity": "LOW",
-          "weight": 3,
-          "action": "담당자 확인 필요",
-          "source_type": "mail_body",
-          "source_label": "메일 본문",
-          "location": "메일 본문",
-          "context": "금일 PoC 킥오프 회의자료 공유드립니다 참석자와 논의사항을 확인해 주세요 별도 마감일은 없습니다"
-        },
-        {
-          "keyword": "회의",
-          "category": "일반업무",
-          "severity": "LOW",
-          "weight": 3,
-          "action": "담당자 확인 필요",
-          "source_type": "pdf_text",
-          "source_label": "E사_PoC_킥오프_회의자료.pdf",
-          "location": "PDF 1p",
-          "context": "회의자료. PoC 목표, 범위, 참석자, 담당자 역할을 정리한다 금일 논의사항은 데이터 제공 방식, 일정 협의, 담당자 확인이다"
-        },
-        {
-          "keyword": "참석자",
-          "category": "일반업무",
-          "severity": "LOW",
-          "weight": 3,
-          "action": "담당자 확인 필요",
-          "source_type": "pdf_text",
-          "source_label": "E사_PoC_킥오프_회의자료.pdf",
-          "location": "PDF 1p",
-          "context": "회의자료. PoC 목표, 범위, 참석자, 담당자 역할을 정리한다 금일 논의사항은 데이터 제공 방식, 일정 협의, 담당자 확인이다"
-        },
-        {
-          "keyword": "회의",
-          "category": "일반업무",
-          "severity": "LOW",
-          "weight": 3,
-          "action": "담당자 확인 필요",
-          "source_type": "pdf_text",
-          "source_label": "E사_PoC_킥오프_회의자료.pdf",
-          "location": "PDF 2p",
-          "context": "후속 작업은 회의록 공유와 담당자 확인이다 보안 또는 계약 리스크는 현재 문서에서 별도로 확인되지 않았다"
-        }
-      ],
-      "preprocess_summary": {
-        "raw_length": 211,
-        "clean_length": 211,
-        "chunk_count": 4,
-        "token_count": 42,
-        "unique_token_count": 35,
-        "stopword_removed": true
-      },
-      "chunks": [
-        {
-          "chunk_id": "메일 제목-01",
-          "source_type": "mail_subject",
-          "source_label": "메일 제목",
-          "page": null,
-          "original_text": "E사 PoC 킥오프 회의자료 공유",
-          "clean_text": "E사 PoC 킥오프 회의자료 공유",
-          "tokens": [
-            "E사",
-            "POC",
-            "킥오프",
-            "회의자료",
-            "공유"
-          ],
-          "token_count": 5,
-          "top_terms": [
-            {
-              "term": "E사",
+              "term": "내용",
               "count": 1
             },
             {
-              "term": "POC",
-              "count": 1
-            },
-            {
-              "term": "킥오프",
-              "count": 1
-            },
-            {
-              "term": "회의자료",
-              "count": 1
-            },
-            {
-              "term": "공유",
+              "term": "반영하여",
               "count": 1
             }
           ]
         },
         {
-          "chunk_id": "메일 본문-01",
-          "source_type": "mail_body",
-          "source_label": "메일 본문",
-          "page": null,
-          "original_text": "금일 PoC 킥오프 회의자료 공유드립니다 참석자와 논의사항을 확인해 주세요 별도 마감일은 없습니다",
-          "clean_text": "금일 PoC 킥오프 회의자료 공유드립니다 참석자와 논의사항을 확인해 주세요 별도 마감일은 없습니다",
-          "tokens": [
-            "금일",
-            "POC",
-            "킥오프",
-            "회의자료",
-            "공유드립니다",
-            "참석자와",
-            "논의사항을",
-            "마감일은"
-          ],
-          "token_count": 8,
-          "top_terms": [
-            {
-              "term": "금일",
-              "count": 1
-            },
-            {
-              "term": "POC",
-              "count": 1
-            },
-            {
-              "term": "킥오프",
-              "count": 1
-            },
-            {
-              "term": "회의자료",
-              "count": 1
-            },
-            {
-              "term": "공유드립니다",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "chunk_id": "E사_PoC_킥오프_회의자료.pdf-01",
+          "chunk_id": "231226_공통_표준계약서_최종.pdf-01",
           "source_type": "pdf_text",
-          "source_label": "E사_PoC_킥오프_회의자료.pdf",
+          "source_label": "231226_공통_표준계약서_최종.pdf",
           "page": 1,
-          "original_text": "회의자료. PoC 목표, 범위, 참석자, 담당자 역할을 정리한다 금일 논의사항은 데이터 제공 방식, 일정 협의, 담당자 확인이다",
-          "clean_text": "회의자료. PoC 목표, 범위, 참석자, 담당자 역할을 정리한다 금일 논의사항은 데이터 제공 방식, 일정 협의, 담당자 확인이다",
+          "original_text": "- 1 - 공통 표준계약서 공통 표준계약서는 업무를 위탁하는 자와 업무를 수탁받는 자가 동등한 지위에서 계약조건에 관한 최소한의 기본적인 사항을 정하고, 이를 성실히 준수하고 공정하게 이행할 수 있도록 마련되었습니다",
+          "clean_text": "- 1 - 공통 표준계약서 공통 표준계약서는 업무를 위탁하는 자와 업무를 수탁받는 자가 동등한 지위에서 계약조건에 관한 최소한의 기본적인 사항을 정하고, 이를 성실히 준수하고 공정하게 이행할 수 있도록 마련되었습니다",
           "tokens": [
-            "회의자료",
-            "POC",
-            "목표",
-            "범위",
-            "참석자",
-            "역할을",
-            "정리한다",
-            "금일",
-            "논의사항은",
-            "데이터",
-            "제공",
-            "방식",
-            "일정",
-            "협의",
-            "확인이다"
+            "공통",
+            "표준계약서",
+            "공통",
+            "표준계약서는",
+            "업무를",
+            "위탁하는",
+            "자와",
+            "업무를",
+            "수탁받는",
+            "자가",
+            "동등한",
+            "지위에서",
+            "계약조건에",
+            "관한",
+            "최소한의",
+            "기본적인",
+            "사항을",
+            "정하고",
+            "이를",
+            "성실히",
+            "준수하고",
+            "공정하게",
+            "이행할",
+            "있도록",
+            "마련되었습니다"
           ],
-          "token_count": 15,
+          "token_count": 25,
           "top_terms": [
             {
-              "term": "회의자료",
+              "term": "공통",
+              "count": 2
+            },
+            {
+              "term": "업무를",
+              "count": 2
+            },
+            {
+              "term": "표준계약서",
               "count": 1
             },
             {
-              "term": "POC",
+              "term": "표준계약서는",
               "count": 1
             },
             {
-              "term": "목표",
-              "count": 1
-            },
-            {
-              "term": "범위",
-              "count": 1
-            },
-            {
-              "term": "참석자",
+              "term": "위탁하는",
               "count": 1
             }
           ]
         },
         {
-          "chunk_id": "E사_PoC_킥오프_회의자료.pdf-01",
+          "chunk_id": "231226_공통_표준계약서_최종.pdf-02",
           "source_type": "pdf_text",
-          "source_label": "E사_PoC_킥오프_회의자료.pdf",
-          "page": 2,
-          "original_text": "후속 작업은 회의록 공유와 담당자 확인이다 보안 또는 계약 리스크는 현재 문서에서 별도로 확인되지 않았다",
-          "clean_text": "후속 작업은 회의록 공유와 담당자 확인이다 보안 또는 계약 리스크는 현재 문서에서 별도로 확인되지 않았다",
+          "source_label": "231226_공통_표준계약서_최종.pdf",
+          "page": 1,
+          "original_text": "이번 공통 표준계약서는 계약 체결 시 표준이 되는 기본적이고 원칙적인 사항만을 제시하였으며 실제 계약을 체결하는 계약당사자는 공통 표준계약서의 기본 틀과 내용을 유지하는 범위 내에서 직종별 특성을 반영하여 동 계약서보다 더 상세하고 개별적인 사항을 계약서에 규정할 수 있습니다",
+          "clean_text": "이번 공통 표준계약서는 계약 체결 시 표준이 되는 기본적이고 원칙적인 사항만을 제시하였으며 실제 계약을 체결하는 계약당사자는 공통 표준계약서의 기본 틀과 내용을 유지하는 범위 내에서 직종별 특성을 반영하여 동 계약서보다 더 상세하고 개별적인 사항을 계약서에 규정할 수 있습니다",
           "tokens": [
-            "후속",
-            "작업은",
-            "회의록",
-            "공유와",
-            "확인이다",
-            "보안",
-            "또는",
+            "이번",
+            "공통",
+            "표준계약서는",
             "계약",
-            "리스크는",
-            "현재",
-            "문서에서",
-            "별도로",
-            "확인되지",
-            "않았다"
+            "체결",
+            "표준이",
+            "되는",
+            "기본적이고",
+            "원칙적인",
+            "사항만을",
+            "제시하였으며",
+            "실제",
+            "계약을",
+            "체결하는",
+            "계약당사자는",
+            "공통",
+            "표준계약서의",
+            "기본",
+            "틀과",
+            "내용을",
+            "유지하는",
+            "범위",
+            "내에서",
+            "직종별",
+            "특성을",
+            "반영하여",
+            "계약서보다",
+            "상세하고",
+            "개별적인",
+            "사항을",
+            "계약서에",
+            "규정할"
           ],
-          "token_count": 14,
+          "token_count": 32,
           "top_terms": [
             {
-              "term": "후속",
+              "term": "공통",
+              "count": 2
+            },
+            {
+              "term": "이번",
               "count": 1
             },
             {
-              "term": "작업은",
+              "term": "표준계약서는",
               "count": 1
             },
             {
-              "term": "회의록",
+              "term": "계약",
               "count": 1
             },
             {
-              "term": "공유와",
+              "term": "체결",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "231226_공통_표준계약서_최종.pdf-03",
+          "source_type": "pdf_text",
+          "source_label": "231226_공통_표준계약서_최종.pdf",
+          "page": 1,
+          "original_text": "이하 위탁자 라 함 과 와 이하 수탁자 라 함 은 다음과 같이 계약 이하 본 계약 이라 함 을 체결한다 제1조 계약의 목적 본 계약의 목적은 위탁자가 수탁자에게 업무를 위탁함에 있어 상호간의 권리 의무 및 기타 제반 사항을 규정함에 있다",
+          "clean_text": "이하 위탁자 라 함 과 와 이하 수탁자 라 함 은 다음과 같이 계약 이하 본 계약 이라 함 을 체결한다 제1조 계약의 목적 본 계약의 목적은 위탁자가 수탁자에게 업무를 위탁함에 있어 상호간의 권리 의무 및 기타 제반 사항을 규정함에 있다",
+          "tokens": [
+            "이하",
+            "위탁자",
+            "이하",
+            "수탁자",
+            "다음과",
+            "같이",
+            "계약",
+            "이하",
+            "계약",
+            "이라",
+            "체결한다",
+            "제1조",
+            "계약의",
+            "목적",
+            "계약의",
+            "목적은",
+            "위탁자가",
+            "수탁자에게",
+            "업무를",
+            "위탁함에",
+            "있어",
+            "상호간의",
+            "권리",
+            "의무",
+            "기타",
+            "제반",
+            "사항을",
+            "규정함에",
+            "있다"
+          ],
+          "token_count": 29,
+          "top_terms": [
+            {
+              "term": "이하",
+              "count": 3
+            },
+            {
+              "term": "계약",
+              "count": 2
+            },
+            {
+              "term": "계약의",
+              "count": 2
+            },
+            {
+              "term": "위탁자",
               "count": 1
             },
             {
-              "term": "확인이다",
+              "term": "수탁자",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "231226_공통_표준계약서_최종.pdf-04",
+          "source_type": "pdf_text",
+          "source_label": "231226_공통_표준계약서_최종.pdf",
+          "page": 1,
+          "original_text": "제2조 기본원칙 위탁자와 수탁자는 상호 대등한 입장에서 신의성실의 원칙에 따라 자신의 권리를 행사하며 의무를 이행한다 제3조 용어 정의 본 계약에서 사용하는 용어의 정의는 다음과 같다 1. 2. 3. 4. 제4조 위탁업무의 내용 및 수행 ① 위탁자는 수탁자에게 다음과 같은 업무를 위탁한다 1. 2.",
+          "clean_text": "제2조 기본원칙 위탁자와 수탁자는 상호 대등한 입장에서 신의성실의 원칙에 따라 자신의 권리를 행사하며 의무를 이행한다 제3조 용어 정의 본 계약에서 사용하는 용어의 정의는 다음과 같다 1. 2. 3. 4. 제4조 위탁업무의 내용 및 수행 ① 위탁자는 수탁자에게 다음과 같은 업무를 위탁한다 1. 2.",
+          "tokens": [
+            "제2조",
+            "기본원칙",
+            "위탁자와",
+            "수탁자는",
+            "상호",
+            "대등한",
+            "입장에서",
+            "신의성실의",
+            "원칙에",
+            "따라",
+            "자신의",
+            "권리를",
+            "행사하며",
+            "의무를",
+            "이행한다",
+            "제3조",
+            "용어",
+            "정의",
+            "계약에서",
+            "사용하는",
+            "용어의",
+            "정의는",
+            "다음과",
+            "같다",
+            "제4조",
+            "위탁업무의",
+            "내용",
+            "수행",
+            "위탁자는",
+            "수탁자에게",
+            "다음과",
+            "같은",
+            "업무를",
+            "위탁한다"
+          ],
+          "token_count": 34,
+          "top_terms": [
+            {
+              "term": "다음과",
+              "count": 2
+            },
+            {
+              "term": "제2조",
+              "count": 1
+            },
+            {
+              "term": "기본원칙",
+              "count": 1
+            },
+            {
+              "term": "위탁자와",
+              "count": 1
+            },
+            {
+              "term": "수탁자는",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "231226_공통_표준계약서_최종.pdf-05",
+          "source_type": "pdf_text",
+          "source_label": "231226_공통_표준계약서_최종.pdf",
+          "page": 1,
+          "original_text": "② 수탁자는 자신의 책임과 계산으로 위탁업무의 목적, 시한 등의 달성에 필요한 합법적이고 합리적인 수단을 동원하여 업무를 수행하여야 한다 ③ 수탁자는 제1항에서 정한 업무를 수행한 경우 그 결과를 위탁자가 지정한 방법으로 통지하여야 한다 제5조 계약기간 ① 본 계약의 유효기간은 . . 부터 . . 까지로 한다",
+          "clean_text": "② 수탁자는 자신의 책임과 계산으로 위탁업무의 목적, 시한 등의 달성에 필요한 합법적이고 합리적인 수단을 동원하여 업무를 수행하여야 한다 ③ 수탁자는 제1항에서 정한 업무를 수행한 경우 그 결과를 위탁자가 지정한 방법으로 통지하여야 한다 제5조 계약기간 ① 본 계약의 유효기간은 . . 부터 . . 까지로 한다",
+          "tokens": [
+            "수탁자는",
+            "자신의",
+            "책임과",
+            "계산으로",
+            "위탁업무의",
+            "목적",
+            "시한",
+            "등의",
+            "달성에",
+            "필요한",
+            "합법적이고",
+            "합리적인",
+            "수단을",
+            "동원하여",
+            "업무를",
+            "수행하여야",
+            "수탁자는",
+            "제1항에서",
+            "정한",
+            "업무를",
+            "수행한",
+            "경우",
+            "결과를",
+            "위탁자가",
+            "지정한",
+            "방법으로",
+            "통지하여야",
+            "제5조",
+            "계약기간",
+            "계약의",
+            "유효기간은",
+            "부터",
+            "까지로"
+          ],
+          "token_count": 33,
+          "top_terms": [
+            {
+              "term": "수탁자는",
+              "count": 2
+            },
+            {
+              "term": "업무를",
+              "count": 2
+            },
+            {
+              "term": "자신의",
+              "count": 1
+            },
+            {
+              "term": "책임과",
+              "count": 1
+            },
+            {
+              "term": "계산으로",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "chunk_id": "231226_공통_표준계약서_최종.pdf-06",
+          "source_type": "pdf_text",
+          "source_label": "231226_공통_표준계약서_최종.pdf",
+          "page": 1,
+          "original_text": "② 계약기간 만료 일 전까지 위탁자 또는 수탁자가 계약 종료의 의사를 표시하지 아니하는 한 동일 조건으로 예시: 주, 월, 연 단위 로 계약이 자동 갱신된 것으로 본다",
+          "clean_text": "② 계약기간 만료 일 전까지 위탁자 또는 수탁자가 계약 종료의 의사를 표시하지 아니하는 한 동일 조건으로 예시: 주, 월, 연 단위 로 계약이 자동 갱신된 것으로 본다",
+          "tokens": [
+            "계약기간",
+            "만료",
+            "전까지",
+            "위탁자",
+            "또는",
+            "수탁자가",
+            "계약",
+            "종료의",
+            "의사를",
+            "표시하지",
+            "아니하는",
+            "동일",
+            "조건으로",
+            "예시",
+            "단위",
+            "계약이",
+            "자동",
+            "갱신된",
+            "것으로",
+            "본다"
+          ],
+          "token_count": 20,
+          "top_terms": [
+            {
+              "term": "계약기간",
+              "count": 1
+            },
+            {
+              "term": "만료",
+              "count": 1
+            },
+            {
+              "term": "전까지",
+              "count": 1
+            },
+            {
+              "term": "위탁자",
+              "count": 1
+            },
+            {
+              "term": "또는",
               "count": 1
             }
           ]
         }
       ],
-      "original_preview": "E사 PoC 킥오프 회의자료 공유\n금일 PoC 킥오프 회의자료 공유드립니다. 참석자와 논의사항을 확인해 주세요. 별도 마감일은 없습니다.\n회의자료. PoC 목표, 범위, 참석자, 담당자 역할을 정리한다. 금일 논의사항은 데이터 제공 방식, 일정 협의, 담당자 확인이다.\n후속 작업은 회의록 공유와 담당자 확인이다. 보안 또는 계약 리스크는 현재 문서에서 별도로 확인되지 않았다."
+      "original_preview": "제안서 수정본 공유 및 추가 요청사항 전달\n안녕하세요,\n이전 회신 주신 내용 반영하여 제안서 수정본 공유드립니다.\n첨부파일 확인 부탁드립니다.\n\n추가로 외부 고객 요청사항이 반영되어 일부 변경이 있으며\n검토 후 수정 필요 여부 회신 부탁드립니다.\n빠른 피드백 요청드립니다.\n- 1 -\n공통 표준계약서 공통 표준계약서는 업무를 위탁하는 자와 업무를 수탁받는 자가 동등한 지위에서 계약조건에 관한 최소한의 기본적인 사항을 정하고, 이를 성실히 준수하고 공정하게 이행할 수 있도록 마련되었습니다. 이번 공통 표준계약서는 계약 체결 시 표준이 되는 기본적이고 원칙적인 사항만을 제시하였으며 실제 계약을 체결하는 계약당사자는 공통 표준계약서의 기본 틀과 내용을 유지하는 범위 내에서 직종별 특성을 반영하여 동 계약서보다 더 상세하고 개별적인 사항을 계약서에 규정할 수 있습니다.(    )(이하 ‘위탁자’라 함)과(와) (    )(이하 ‘수탁자’라 함)은 다음과 같이 계약(이하 ‘본 계약’이라 함)을 체결한다.제1조 (계약의 목적) 본 계약의 목적은 위탁자가 수탁자에게 (    )업무를 위탁함에 있어 상호간의 권리·의무 및 기타 제반 사항을 규정함에 있다.제2조 (기본원칙) 위탁자와 수탁자는 상호 대등한 입장에서 신의성실의 원칙에 따라 자신의 권리를 행사하며 의무를 이행한다.제3조 (용어 정의)본 계약에서 사용하는 용어의 정의는 다음과 같다. 1. ("
     }
   ]
 }

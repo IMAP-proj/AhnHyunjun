@@ -140,7 +140,7 @@ function renderInbox(payload) {
     runButton.addEventListener("click", () => {
       const status = qs("#runStatus");
       if (status) {
-        status.textContent = "현재 화면은 더미 데이터 처리 결과입니다. 실제 구현에서는 IMAP 수집 후 같은 JSON 구조로 갱신합니다.";
+        status.textContent = "현재 화면은 실제 PDF 기반 메일 샘플 분석 결과입니다. 실제 구현에서는 IMAP 수집 후 같은 JSON 구조로 갱신합니다.";
       }
     });
   }

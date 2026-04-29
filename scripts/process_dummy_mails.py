@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""더미 메일 데이터를 텍스트 마이닝 방식으로 분석해 화면용 결과 파일을 만든다.
+"""메일 샘플과 실제 PDF 파일을 텍스트 마이닝 방식으로 분석해 화면용 결과 파일을 만든다.
 
 처리 흐름:
 1. 메일 제목/본문/PDF 추출 텍스트를 하나의 분석 대상으로 모은다.
@@ -32,8 +32,8 @@ TOKEN_RE = re.compile(r"[가-힣A-Za-z0-9]+")
 SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?。])\s+|(?<=[다요임음됨함])\.\s*|\n+")
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 PHONE_RE = re.compile(r"0\d{1,2}-?\d{3,4}-?\d{4}|01[016789]-?\d{3,4}-?\d{4}")
-MONEY_RE = re.compile(r"\d{1,3}(?:,\d{3})*(?:원|만원|억원)")
-ISO_DATE_RE = re.compile(r"\d{4}[-./]\d{1,2}[-./]\d{1,2}")
+MONEY_RE = re.compile(r"(?:[₩￦]\s*)?\d{1,3}(?:,\d{3})+(?:원|만원|억원)?|\d{1,3}(?:,\d{3})*(?:원|만원|억원)")
+ISO_DATE_RE = re.compile(r"(?:19|20)\d{2}[-./]\d{1,2}[-./]\d{1,2}")
 KOREAN_DATE_RE = re.compile(r"(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일")
 DOCNO_RE = re.compile(r"[A-Z]{2,6}-\d{4}-\d{3,6}[A-Z]?")
 
@@ -49,6 +49,55 @@ class SourceText:
 
 def load_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def resolve_path(path_value: str) -> Path:
+    """JSON에 적힌 상대 경로와 절대 경로를 모두 실제 파일 경로로 변환한다."""
+
+    path = Path(path_value)
+    return path if path.is_absolute() else ROOT / path
+
+
+def extract_pdf_text_pages(pdf_path: Path) -> list[dict[str, Any]]:
+    """pypdf로 실제 PDF 파일에서 페이지별 텍스트를 추출한다."""
+
+    try:
+        from pypdf import PdfReader
+    except ModuleNotFoundError as exc:
+        raise RuntimeError(
+            "PDF 파일 테스트에는 pypdf가 필요합니다. "
+            "`python3 -m venv .venv && .venv/bin/pip install -r requirements.txt` 실행 후 "
+            "`.venv/bin/python scripts/process_dummy_mails.py`로 다시 실행하세요."
+        ) from exc
+
+    if not pdf_path.exists():
+        raise FileNotFoundError(f"PDF 파일을 찾을 수 없습니다: {pdf_path}")
+
+    reader = PdfReader(str(pdf_path))
+    pages = []
+    for index, page in enumerate(reader.pages, 1):
+        pages.append({"page": index, "text": page.extract_text() or ""})
+    return pages
+
+
+def prepare_mail(mail: dict[str, Any]) -> dict[str, Any]:
+    """실제 PDF 경로가 있는 첨부파일은 실행 시점에 텍스트를 추출해 분석용 구조로 바꾼다."""
+
+    prepared = {**mail}
+    attachments = []
+    for attachment in mail.get("attachments", []):
+        item = {**attachment}
+        source_pdf_path = item.get("source_pdf_path")
+        if source_pdf_path:
+            pdf_path = resolve_path(source_pdf_path)
+            text_pages = extract_pdf_text_pages(pdf_path)
+            item["text_pages"] = text_pages
+            item["page_count"] = len(text_pages)
+            item["extraction_method"] = "pypdf"
+            item["resolved_pdf_path"] = str(pdf_path)
+        attachments.append(item)
+    prepared["attachments"] = attachments
+    return prepared
 
 
 def normalize_text(text: str) -> str:
@@ -196,20 +245,54 @@ def parse_date(value: str) -> date | None:
         return None
 
 
+def find_date_context(text: str, value: str) -> str:
+    """정규화된 날짜와 원문 날짜 표기가 달라도 주변 문맥을 찾는다."""
+
+    candidates = [value]
+    parsed = parse_date(value)
+    if parsed:
+        candidates.extend(
+            [
+                f"{parsed.year}년 {parsed.month}월 {parsed.day}일",
+                f"{parsed.year}년 {parsed.month:02d}월 {parsed.day:02d}일",
+                f"{parsed.year}.{parsed.month}.{parsed.day}",
+                f"{parsed.year}/{parsed.month}/{parsed.day}",
+            ]
+        )
+
+    for candidate in candidates:
+        idx = text.find(candidate)
+        if idx >= 0:
+            return text[max(0, idx - 25) : idx + len(candidate) + 25]
+    return ""
+
+
 def choose_deadline(text: str, dates: list[str], base_date: date) -> str | None:
-    """추출된 날짜 중 마감/제출/회신 문맥에 가까운 미래 날짜를 마감일로 선택한다."""
+    """추출된 날짜 중 마감/제출/회신 문맥에 가까운 날짜를 마감일로 선택한다.
+
+    이미 지난 날짜라도 지급 기한, 조치 기한처럼 명확한 마감 문맥이면
+    D+로 표시하기 위해 후보에 포함한다.
+    """
 
     candidates: list[tuple[int, str]] = []
     for value in dates:
         parsed = parse_date(value)
-        if not parsed or parsed < base_date:
+        if not parsed:
             continue
-        idx = text.find(value)
-        context = text[max(0, idx - 25) : idx + 25] if idx >= 0 else ""
+        context = find_date_context(text, value)
+        has_deadline_context = any(key in context for key in ["마감", "제출", "회신", "기한", "검토", "조치", "지급"])
+        if parsed < base_date and not has_deadline_context:
+            continue
+
+        diff = (parsed - base_date).days
         weight = 0
-        if any(key in context for key in ["마감", "제출", "회신", "기한", "검토"]):
+        if has_deadline_context:
             weight -= 10
-        candidates.append((weight + (parsed - base_date).days, value))
+        if any(key in context for key in ["작성일", "계약일", "공급 기간", "점검 기간", "발생 시각", "복구 시각", "확인 일자"]):
+            weight += 15
+        if diff < 0 and has_deadline_context:
+            weight -= 20
+        candidates.append((weight + max(diff, 0), value))
     if not candidates:
         return None
     candidates.sort(key=lambda item: item[0])
@@ -304,6 +387,12 @@ def choose_business_category(document_type: str, evidence: list[dict[str, Any]],
         scores["수주기회"] += 25
     elif document_type == "견적서":
         scores["매출기회"] += 20
+    elif document_type == "세금계산서":
+        scores["재무리스크"] += 25
+    elif document_type == "보안점검리포트":
+        scores["보안리스크"] += 25
+    elif document_type == "제안서":
+        scores["수주기회"] += 20
     elif document_type == "장애보고":
         scores["운영리스크"] += 20
     elif document_type == "회의자료":
@@ -448,7 +537,8 @@ def main() -> None:
 
     documents = []
     results = []
-    for mail in raw["mails"]:
+    for raw_mail in raw["mails"]:
+        mail = prepare_mail(raw_mail)
         sources = source_texts(mail)
 
         chunks: list[dict[str, Any]] = []
@@ -498,6 +588,8 @@ def main() -> None:
                 "sender": mail["sender"],
                 "received_at": mail["received_at"],
                 "attachment_name": first_attachment.get("file_name", "-"),
+                "attachment_source_path": first_attachment.get("source_pdf_path", ""),
+                "extraction_method": first_attachment.get("extraction_method", "provided_text_pages"),
                 "page_count": first_attachment.get("page_count", 0),
                 "document_type": doc_type["name"],
                 "business_category": category,
@@ -532,7 +624,7 @@ def main() -> None:
         "method": {
             "name": "룰 기반 텍스트 마이닝",
             "steps": ["정규화", "문장 분리", "청킹", "토큰화", "불용어 제거", "빈도 분석", "Regex 추출", "키워드 점수화"],
-            "note": "첨부 PDF는 실제 PDF 파일 대신 PDF 텍스트 추출이 끝난 상태의 더미 텍스트를 사용한다."
+            "note": "첨부파일에 source_pdf_path가 있으면 pypdf로 실제 PDF 텍스트를 추출하고, 없으면 text_pages에 제공된 텍스트를 사용한다."
         },
         "summary": {
             "mail_count": len(results),
@@ -571,7 +663,7 @@ def main() -> None:
                 values.append('"' + value.replace('"', '""') + '"')
             fp.write(",".join(values) + "\n")
 
-    print("더미 메일 분석 결과")
+    print("메일/PDF 샘플 분석 결과")
     print(f"- raw: {RAW_PATH.relative_to(ROOT)}")
     print(f"- processed: {RESULTS_PATH.relative_to(ROOT)}")
     print(f"- chunks: {sum(item['preprocess_summary']['chunk_count'] for item in results)}개")
