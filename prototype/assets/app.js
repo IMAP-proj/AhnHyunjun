@@ -136,15 +136,6 @@ function renderInbox(payload) {
     });
   }
 
-  const runButton = qs("#runAnalysis");
-  if (runButton) {
-    runButton.addEventListener("click", () => {
-      const status = qs("#runStatus");
-      if (status) {
-        status.textContent = "정적 프로토타입입니다. 실제 수집은 터미널에서 scripts/collect_gmail_mails.py --analyze 실행 후 새로고침하세요.";
-      }
-    });
-  }
 }
 
 function infoRows(rows) {
